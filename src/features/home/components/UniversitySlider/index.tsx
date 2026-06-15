@@ -56,7 +56,7 @@ export function UniversitySlider() {
             THE MOST FAMOUS INSTITUTES
           </h3>
           <p className="mx-auto max-w-2xl text-sm leading-relaxed text-text-medium md:text-base">
-            We cooperate with the best Universities/College's around the Globe. Choose your top
+            We cooperate with the best Universities/College&apos;s around the Globe. Choose your top
             University/College and get Admission!
           </p>
         </div>

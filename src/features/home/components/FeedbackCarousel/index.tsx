@@ -76,7 +76,7 @@ export function FeedbackCarousel() {
         {/* Title */}
         <div className="mb-8 text-center">
           <h3 className="mb-2 text-2xl font-bold uppercase text-text-dark md:text-[2.875rem]">
-            OUR STUDENTS' FEEDBACK
+            OUR STUDENTS&apos; FEEDBACK
           </h3>
           <div className="title-line mx-auto mb-2">
             <span className="title-line-inner" />

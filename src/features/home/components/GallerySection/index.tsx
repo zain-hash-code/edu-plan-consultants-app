@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import Link from 'next/link'
 import { useHomePhotoGallery } from '../../hooks'
 
 /* eslint-disable @next/next/no-img-element */
@@ -112,7 +113,7 @@ export function GallerySection() {
 
       <div className="universities-navigations container">
         <button className="btn--university btn-universities-nav btn--university-universities-more btn--university-url-button btn--posive btn--slider-link">
-          <a href="/photo/gallery">Open Gallery</a>
+          <Link href="/photo/gallery">Open Gallery</Link>
         </button>
       </div>
 

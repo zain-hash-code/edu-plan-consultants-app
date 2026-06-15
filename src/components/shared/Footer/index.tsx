@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useSettings } from '@/features/settings/hooks'
 
 /* eslint-disable @next/next/no-img-element */
@@ -93,7 +94,7 @@ export function Footer() {
                 <li className="footer-item__list-item"><a className="footer-item__subtitle footer-item__hover-link" href={`/page/${slug('REFUND POLICY')}`}>REFUND POLICY</a></li>
                 <li className="footer-item__list-item"><a className="footer-item__subtitle footer-item__hover-link" href={`/page/${slug('PRIVACY POLICY')}`}>PRIVACY POLICY</a></li>
                 <li className="footer-item__list-item"><a className="footer-item__subtitle footer-item__hover-link" href={`/page/${slug('TERMS AND CONDITIONS')}`}>TERMS &amp; CONDITIONS</a></li>
-                <li className="footer-item__list-item"><a className="footer-item__subtitle footer-item__hover-link" href="/reach-us">REACH US</a></li>
+                <li className="footer-item__list-item"><Link className="footer-item__subtitle footer-item__hover-link" href="/reach-us">REACH US</Link></li>
               </ul>
             </div>
 

@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
-import { ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { Header } from '@/components/shared/Header'
 import { Footer } from '@/components/shared/Footer'
 import { AdmissionDialog } from '@/components/shared/AdmissionDialog'

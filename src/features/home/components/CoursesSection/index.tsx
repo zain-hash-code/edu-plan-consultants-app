@@ -1,6 +1,7 @@
 'use client'
 
 import { useRef, useState } from 'react'
+import Link from 'next/link'
 import { useHomeCourses } from '../../hooks'
 import type { HomeCourse, HomeCourseStream } from '../../types'
 
@@ -159,7 +160,7 @@ export function CoursesSection() {
             style={{ justifyContent: 'center', marginTop: '1.25rem' }}
           >
             <button className="btn--university btn--university-universities-more btn-universities-nav btn--university-url-button btn--posive btn--slider-link" style={{ margin: 0 }}>
-              <a href="/stream">Open all Courses</a>
+              <Link href="/stream">Open all Courses</Link>
             </button>
           </div>
         </div>

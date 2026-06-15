@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import Link from 'next/link'
 import { useSettings } from '@/features/settings/hooks'
 import { NeetUgMenu } from './NeetUgMenu'
 
@@ -216,7 +217,7 @@ export function Header() {
               <div>
                 <div className="header_list_df">
                   <ul className="header__list">
-                    <li className="header__item"><a href="/" className="header__link speech-text">HOME</a></li>
+                    <li className="header__item"><Link href="/" className="header__link speech-text">HOME</Link></li>
 
                     <li className="header__item">
                       <a href="#" className="header__link speech-text">WHO WE ARE</a>
@@ -230,7 +231,7 @@ export function Header() {
                     </li>
 
                     <li className="header__item">
-                      <a href="/" className="header__link speech-text">SERVICES</a>
+                      <Link href="/" className="header__link speech-text">SERVICES</Link>
                       <div className="hover-items">
                         <ul className="hover-items__list">
                           <li className="subitem"><a className="subitem-link speech-text" href={`/page/${slug(PAGES[3].name)}`} rel="canonical">CAREER COUNSELLING</a></li>
@@ -264,7 +265,7 @@ export function Header() {
                     <NeetUgMenu />
 
                     <li className="header__item">
-                      <a href="/mbbs/abroad" rel="canonical" className="header__link speech-text">MBBS ABROAD</a>
+                      <Link href="/mbbs/abroad" rel="canonical" className="header__link speech-text">MBBS ABROAD</Link>
                       <div className="hover-items">
                         <ul className="hover-items__list">
                           {COUNTRIES.map((c) => (
@@ -272,7 +273,7 @@ export function Header() {
                               <a className="subitem-link speech-text" rel="canonical" href={`/${slug(c.name)}`}>{c.name}</a>
                             </li>
                           ))}
-                          <li className="subitem"><a className="subitem-link speech-text" href="/mbbs/abroad" rel="canonical">View All Countries</a></li>
+                          <li className="subitem"><Link className="subitem-link speech-text" href="/mbbs/abroad" rel="canonical">View All Countries</Link></li>
                         </ul>
                       </div>
                     </li>
@@ -281,25 +282,25 @@ export function Header() {
                       <a href="#" className="header__link speech-text">MEDIA</a>
                       <div className="hover-items">
                         <ul className="hover-items__list">
-                          <li className="subitem"><a className="subitem-link speech-text" href="/photo/gallery" rel="canonical">PHOTO GALLERY</a></li>
-                          <li className="subitem"><a className="subitem-link speech-text" href="/video/gallery" rel="canonical">VIDEO GALLERY</a></li>
-                          <li className="subitem"><a className="subitem-link speech-text" href="/event-media" rel="canonical">EVENTS AND MEDIA</a></li>
+                          <li className="subitem"><Link className="subitem-link speech-text" href="/photo/gallery" rel="canonical">PHOTO GALLERY</Link></li>
+                          <li className="subitem"><Link className="subitem-link speech-text" href="/video/gallery" rel="canonical">VIDEO GALLERY</Link></li>
+                          <li className="subitem"><Link className="subitem-link speech-text" href="/event-media" rel="canonical">EVENTS AND MEDIA</Link></li>
                         </ul>
                       </div>
                     </li>
 
-                    <li className="header__item"><a href="/reach-us" rel="canonical" className="header__link speech-text">REACH US</a></li>
+                    <li className="header__item"><Link href="/reach-us" rel="canonical" className="header__link speech-text">REACH US</Link></li>
 
                     <li className="header__item">
                       <a href="#" className="header__link speech-text">STUDENT CORNER </a>
                       <div className="hover-items">
                         <ul className="hover-items__list">
-                          <li className="subitem"><a className="subitem-link speech-text" href="/student-corner/Scholarships" rel="canonical">SCHOLARSHIPS</a></li>
-                          <li className="subitem"><a className="subitem-link speech-text" href="/student-corner/Study-Material" rel="canonical">STUDY MATERIAL</a></li>
-                          <li className="subitem"><a className="subitem-link speech-text" href="/student-corner/Jobs" rel="canonical">JOBS</a></li>
-                          <li className="subitem"><a className="subitem-link speech-text" href="/student-corner/Result" rel="canonical">RESULTS</a></li>
-                          <li className="subitem"><a className="subitem-link speech-text" href="/student-corner/Notifications" rel="canonical">NOTIFICATIONS</a></li>
-                          <li className="subitem"><a className="subitem-link speech-text" href="/student-corner/Edu-News" rel="canonical">EDU NEWS</a></li>
+                          <li className="subitem"><Link className="subitem-link speech-text" href="/student-corner/Scholarships" rel="canonical">SCHOLARSHIPS</Link></li>
+                          <li className="subitem"><Link className="subitem-link speech-text" href="/student-corner/Study-Material" rel="canonical">STUDY MATERIAL</Link></li>
+                          <li className="subitem"><Link className="subitem-link speech-text" href="/student-corner/Jobs" rel="canonical">JOBS</Link></li>
+                          <li className="subitem"><Link className="subitem-link speech-text" href="/student-corner/Result" rel="canonical">RESULTS</Link></li>
+                          <li className="subitem"><Link className="subitem-link speech-text" href="/student-corner/Notifications" rel="canonical">NOTIFICATIONS</Link></li>
+                          <li className="subitem"><Link className="subitem-link speech-text" href="/student-corner/Edu-News" rel="canonical">EDU NEWS</Link></li>
                         </ul>
                       </div>
                     </li>
