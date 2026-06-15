@@ -1,0 +1,174 @@
+/* Exact copy of the inline <style> blocks in resources/views/indexpage.blade.php.
+ * Required for /page/{slug} CMS pages so that .ck-content (CMS HTML) renders
+ * with the correct typography (blue gradient h2-h5, paragraph spacing, etc). */
+
+.containercustom {
+    position: relative !important;
+    text-align: center !important;
+    color: black !important;
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 50px 100px -20px, rgba(0, 0, 0, 0.3) 0px 30px 60px -30px, rgba(10, 37, 64, 0.35) 0px -2px 6px 0px inset;
+    margin: 0.4rem;
+}
+
+.ck-content table {
+    border: 0.0625rem solid #0e5be6 !important;
+    margin: 0.625rem 0 1.25rem !important;
+    border-spacing: 0.0625rem !important;
+    border-collapse: separate !important;
+}
+
+.ck-content th {
+    background: linear-gradient(188.21deg, #0066FF -8.5%, #00369C 51.46%, #0031C4 130.73%, #0191F6 130.74%) !important;
+    color: white !important;
+}
+
+.ck-content td {
+    border: 0.0625rem solid #0e5be6 !important;
+    font-weight: 400 !important;
+    font-size: 1rem !important;
+    color: #595959 !important;
+    padding: 0.25rem 0.3125rem 0.0625rem !important;
+}
+
+.ck-content h2,
+.ck-content h3,
+.ck-content h4,
+.ck-content h5 {
+    font-size: 1.125rem;
+    font-weight: 500;
+}
+
+.ck-content h2 + p {
+    margin: 0;
+    line-height: 0.9rem;
+}
+
+.ck-content h2,
+.ck-content h4,
+.ck-content h5,
+.ck-content h2 strong {
+    font-size: 1.5rem;
+    line-height: 1.7rem;
+    background: linear-gradient(188.21deg, #0066FF -8.5%, #00369C 51.46%, #0031C4 130.73%, #0191F6 130.74%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    -webkit-text-emphasis-color: transparent;
+    text-emphasis-color: transparent;
+    color: transparent;
+    font-weight: 700;
+}
+
+.about-section .ck-content p {
+    margin-bottom: 0.9375rem;
+    font-size: 1rem;
+    color: #6f6f6f;
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+.about-section .ck-content ul li,
+.about-section .ck-content ol li {
+    font-size: 1rem;
+    color: #6f6f6f;
+    font-weight: 400;
+    margin-left: 1.9375rem;
+    position: relative;
+    margin-bottom: 0.1875rem;
+    line-height: 1.5rem;
+}
+
+strong {
+    color: #00369C !important;
+}
+
+.line-country {
+    background-color: red;
+    text-align: center;
+    font-weight: bolder;
+    text-transform: uppercase;
+    position: absolute;
+    color: white;
+    font-size: small;
+    top: 50%;
+    -webkit-transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%);
+    padding-right: 5%;
+    border: 3px solid #fff0;
+}
+
+.ck-focused {
+    border: none !important;
+    opacity: 100% !important;
+    background-color: #fdfd02 !important;
+    position: relative !important;
+    z-index: 90000 !important;
+    cursor: pointer !important;
+}
+
+.ck.ck-editor__main > .ck-editor__editable:not(.ck-focused) {
+    border-color: white !important;
+    opacity: 100% !important;
+    background-color: #fdfd02 !important;
+    position: relative !important;
+    z-index: 90000 !important;
+}
+
+.ck-content table:focus,
+.ck-content td:focus,
+.ck-content th:focus {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.ck.ck-editor__editable:focus {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.ck.ck-editor__editable:not(:focus) {
+    outline: none !important;
+}
+
+.ck-editor__top,
+.ck-reset_all {
+    display: none !important;
+}
+
+#table-of-contents .admission-form__item {
+    padding: 0.5rem 10px !important;
+    list-style: none !important;
+    margin-left: 0 !important;
+}
+
+#table-of-contents .admission-form__item:hover::before {
+    content: url(/edu/img/icons/menu-item-arr-decor.svg) !important;
+}
+
+@media screen and (max-width: 991.99px) {
+    #table-of-contents .admission-form__link {
+        font-size: 1rem !important;
+    }
+    .question {
+        font-size: 0.85rem !important;
+    }
+}
+
+#table-of-contents .admission-form {
+    padding: 18px 35px 22px 26px !important;
+}
+
+.ck-content h2 {
+    text-align: unset !important;
+}
+
+@media screen and (max-width: 991.99px) {
+    .mfontsize {
+        font-size: 20px;
+    }
+}
+
+.admission-form__input {
+    margin-bottom: 0.75rem !important;
+    padding: 14px !important;
+}

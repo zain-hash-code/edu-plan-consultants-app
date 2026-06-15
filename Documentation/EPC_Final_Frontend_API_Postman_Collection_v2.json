@@ -1,0 +1,1025 @@
+{
+  "info": {
+    "_postman_id": "538da56d-d875-4f82-be41-dfd6f0b1f728",
+    "name": "EPC Final Frontend APIs v2",
+    "description": "Final API handoff collection for Edu Plan Consultants frontend developer.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Public APIs",
+      "item": [
+        {
+          "name": "Settings",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/settings",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "settings"
+              ],
+              "query": []
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "USD Conversion Rate",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/usd-conversion-rate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "usd-conversion-rate"
+              ],
+              "query": []
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Countries",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/countries",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "countries"
+              ],
+              "query": []
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Universities",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/universities",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "universities"
+              ],
+              "query": []
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Streams",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/streams",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "streams"
+              ],
+              "query": []
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Courses",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/courses",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "courses"
+              ],
+              "query": []
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Scholarship Exams",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/scholarship-exams",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "scholarship-exams"
+              ],
+              "query": []
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Photo Gallery",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/photo-gallery",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "photo-gallery"
+              ],
+              "query": []
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Video Gallery",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/video-gallery",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "video-gallery"
+              ],
+              "query": []
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Student Corner",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/student-corner",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "student-corner"
+              ],
+              "query": []
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Event Media",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/event-media",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "event-media"
+              ],
+              "query": []
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Client Feedback",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/client-feedback",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "client-feedback"
+              ],
+              "query": []
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Success Stories",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/success-stories",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "success-stories"
+              ],
+              "query": []
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Pages",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/pages",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "pages"
+              ],
+              "query": []
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Blogs",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/blogs",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "blogs"
+              ],
+              "query": []
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Fee Structures",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/fee-structures",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "fee-structures"
+              ],
+              "query": []
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Search Bangladesh",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/search?q=bangladesh",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "search?q=bangladesh"
+              ],
+              "query": []
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Menus",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/menus",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "menus"
+              ],
+              "query": []
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "FAQs",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/faqs",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "faqs"
+              ],
+              "query": []
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Schema Organization",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/schema/organization",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "schema",
+                "organization"
+              ],
+              "query": []
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Schema Breadcrumb University",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/schema/breadcrumb?type=university&slug=ad-din-akij-medical-college-hospital",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "schema",
+                "breadcrumb?type=university&slug=ad-din-akij-medical-college-hospital"
+              ],
+              "query": []
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Schema FAQ Scholarship",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/schema/faq?type=scholarship&slug=epc-medical-scholarship-test-2026",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "schema",
+                "faq?type=scholarship&slug=epc-medical-scholarship-test-2026"
+              ],
+              "query": []
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Protected WhatsApp APIs",
+      "item": [
+        {
+          "name": "WhatsApp Health",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/whatsapp/health",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "whatsapp",
+                "health"
+              ],
+              "query": []
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Send Text",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-API-KEY",
+                "value": "{{frontend_api_key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/whatsapp/send-text",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "whatsapp",
+                "send-text"
+              ],
+              "query": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"to\": \"917006779532\",\n  \"message\": \"Hello test from EPC API\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Send Template",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-API-KEY",
+                "value": "{{frontend_api_key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/whatsapp/send-template",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "whatsapp",
+                "send-template"
+              ],
+              "query": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"to\": \"917006779532\",\n  \"template_name\": \"template_name_here\",\n  \"language\": \"en_US\",\n  \"variables\": [\n    \"Student\",\n    \"MBBS\",\n    \"Bangladesh\",\n    \"EPC\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Webhook Verify",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/whatsapp/webhook?hub_mode=subscribe&hub_verify_token={{whatsapp_verify_token}}&hub_challenge=12345",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "whatsapp",
+                "webhook?hub_mode=subscribe&hub_verify_token={{whatsapp_verify_token}}&hub_challenge=12345"
+              ],
+              "query": []
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Forms APIs",
+      "item": [
+        {
+          "name": "Contact Form",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-API-KEY",
+                "value": "{{frontend_api_key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/forms/contact",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "forms",
+                "contact"
+              ],
+              "query": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test Student\",\n  \"email\": \"test@example.com\",\n  \"phone\": \"917006779532\",\n  \"message\": \"Need counselling\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Enquiry Submit",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-API-KEY",
+                "value": "{{frontend_api_key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/forms/enquiry-submit",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "forms",
+                "enquiry-submit"
+              ],
+              "query": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test Student\",\n  \"phone\": \"917006779532\",\n  \"email\": \"test@example.com\",\n  \"course\": \"MBBS\",\n  \"country\": \"Bangladesh\",\n  \"message\": \"Need details\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Apply Now",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-API-KEY",
+                "value": "{{frontend_api_key}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/forms/apply-now",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "forms",
+                "apply-now"
+              ],
+              "query": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test Student\",\n  \"phone\": \"917006779532\",\n  \"email\": \"test@example.com\",\n  \"course\": \"MBBS\",\n  \"country\": \"Bangladesh\",\n  \"university\": \"Ad Din Akij Medical College Hospital\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Student Portal APIs",
+      "item": [
+        {
+          "name": "Student Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/student/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "student",
+                "login"
+              ],
+              "query": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mobile\": \"917006779532\",\n  \"password\": \"student_password\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Student Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/student/profile",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "student",
+                "profile"
+              ],
+              "query": []
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Application Status",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/student/application-status",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "student",
+                "application-status"
+              ],
+              "query": []
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Documents",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/student/documents",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "student",
+                "documents"
+              ],
+              "query": []
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Payments",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/student/payments",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "student",
+                "payments"
+              ],
+              "query": []
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Receipts",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/student/receipts",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "student",
+                "receipts"
+              ],
+              "query": []
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Flight Details",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/student/flight-details",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "student",
+                "flight-details"
+              ],
+              "query": []
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Notifications",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/student/notifications",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "student",
+                "notifications"
+              ],
+              "query": []
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

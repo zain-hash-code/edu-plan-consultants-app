@@ -1,0 +1,19 @@
+
+> epc-nextjs@0.1.0 dev
+> next dev --turbopack -p 3210
+
+   ▲ Next.js 15.5.18 (Turbopack)
+   - Local:        http://localhost:3210
+   - Network:      http://172.24.128.1:3210
+   - Environments: .env.local
+
+ ✓ Starting...
+ ✓ Ready in 1257ms
+ ○ Compiling / ...
+ ✓ Compiled / in 2.4s
+ GET / 200 in 2820ms
+ ✓ Compiled /[...slug] in 306ms
+ GET /neet-ug-2026 200 in 1813ms
+ GET /neet-ug-2026/afmc 200 in 626ms
+ GET /neet-ug-2026/state-wise-nri-institute/hospital-details 200 in 424ms
+ GET /some-random-nonexistent-page 404 in 124ms

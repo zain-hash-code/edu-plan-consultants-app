@@ -1,0 +1,14 @@
+/* Minimal globals — all visual styling comes from the original /edu/css/*.css
+ * files loaded in src/app/layout.tsx. Do not add Tailwind here; it would override
+ * the original theme and break 1:1 parity with the Laravel site. */
+
+body {
+  font-family: 'Roboto', sans-serif;
+  margin: 0;
+  background: #ffffff;
+}
+
+/* Ensure the root container behaves like Laravel's */
+html, body {
+  overflow-x: hidden;
+}

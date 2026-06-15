@@ -1,0 +1,179 @@
+'use client'
+
+import { useForm } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { z } from 'zod'
+import { toast } from 'sonner'
+import Image from 'next/image'
+import { submitEnquiry } from '../../services'
+
+const schema = z.object({
+  name: z.string().min(2, 'Name is required'),
+  email: z.string().email('Valid email required'),
+  phone: z.string().min(10, 'Phone required').max(14),
+  course: z.string().min(2, 'Course is required'),
+})
+
+type FormValues = z.infer<typeof schema>
+
+/**
+ * Online Admission Process section with 4-step flow and enquiry form.
+ * Matches the .admission section on the Laravel homepage exactly.
+ */
+export function AdmissionSection() {
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors, isSubmitting },
+  } = useForm<FormValues>({ resolver: zodResolver(schema) })
+
+  async function onSubmit(values: FormValues) {
+    try {
+      // TODO: Replace with → await submitEnquiry({ ...values, type: 'admission-process' }) from services/
+      await submitEnquiry({ ...values, type: 'admission-process' })
+      toast.success('Enquiry submitted! We will contact you shortly.')
+      reset()
+    } catch {
+      toast.error('Something went wrong. Please try again.')
+    }
+  }
+
+  return (
+    <section className="admission relative overflow-hidden py-12 md:py-16">
+      {/* Blue diamond decoration */}
+      <div className="diamond-decorate absolute -left-[10.4375rem] top-[calc(50%-2.375rem)] hidden h-[10.5rem] w-[10.5rem] rotate-45 rounded-[1.75rem] bg-brand-blue shadow-md lg:block">
+        <div className="absolute left-[30%] top-[74%] h-[9.125rem] w-[9.125rem] translate-x-[-50%] translate-y-[-50%] rotate-0 rounded-[1.75rem] border-[0.25rem] border-brand-blue" />
+      </div>
+
+      <div className="epc-container">
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:gap-12">
+          {/* Steps */}
+          <div className="flex-1">
+            <div className="mb-8 text-center">
+              <h3 className="mb-2 text-2xl font-bold uppercase text-text-dark md:text-[2.875rem]">
+                ONLINE ADMISSION PROCESS
+              </h3>
+              <div className="title-line mx-auto">
+                <span className="title-line-inner" />
+              </div>
+              <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-text-medium md:text-base">
+                We provide the best assistance to make the Admission Process as easy as possible.
+                Follow simple steps and consult our managers along the way.
+              </p>
+              <div className="title-line mx-auto mt-2">
+                <span className="title-line-inner" />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+              <Step
+                icon="/icons/step-1.svg"
+                title="Choose the Course"
+                text="Consult with us to define the perfect university just for you."
+                number="01"
+              />
+              <Step
+                icon="/icons/step-2.svg"
+                title="Apply Online"
+                text="Start your application online to get the Invitation Letter."
+                number="02"
+              />
+              <Step
+                icon="/icons/step-3.svg"
+                title="Obtain a VISA"
+                text="Let us take care of your documents and VISA process."
+                number="03"
+              />
+              <Step
+                icon="/icons/step-4.svg"
+                title="Arrive to Study"
+                text="Meet our representative at the airport and start your classes!"
+                number="04"
+              />
+            </div>
+          </div>
+
+          {/* Admission enquiry form */}
+          <div className="w-full lg:w-80">
+            <div className="rounded-xl bg-brand-blue p-6 shadow-lg">
+              <h3 className="mb-1 text-center text-lg font-bold uppercase text-white">
+                COMPLETE THE FORM
+              </h3>
+              <p className="mb-4 text-center text-xs leading-tight text-white/80">
+                Fill in the online application form to apply right now!
+              </p>
+              <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-3">
+                <div>
+                  <input
+                    {...register('name')}
+                    type="text"
+                    placeholder="Full name"
+                    className="admission-input"
+                  />
+                  {errors.name && <p className="text-xs text-yellow-300">{errors.name.message}</p>}
+                </div>
+                <div>
+                  <input
+                    {...register('course')}
+                    type="text"
+                    placeholder="Type Course"
+                    className="admission-input"
+                  />
+                  {errors.course && <p className="text-xs text-yellow-300">{errors.course.message}</p>}
+                </div>
+                <div>
+                  <input
+                    {...register('email')}
+                    type="email"
+                    placeholder="Type Email"
+                    className="admission-input"
+                  />
+                  {errors.email && <p className="text-xs text-yellow-300">{errors.email.message}</p>}
+                </div>
+                <div>
+                  <input
+                    {...register('phone')}
+                    type="text"
+                    placeholder="Type Phone Number"
+                    className="admission-input"
+                    maxLength={14}
+                  />
+                  {errors.phone && <p className="text-xs text-yellow-300">{errors.phone.message}</p>}
+                </div>
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="w-full min-h-[44px] rounded-md bg-brand-red py-3 font-semibold text-white hover:bg-brand-red-dark disabled:opacity-60"
+                >
+                  {isSubmitting ? 'Sending…' : 'Send'}
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Arrow decoration */}
+      <Image
+        src="/icons/arrow-decorate_admission.svg"
+        alt=""
+        width={160}
+        height={200}
+        className="absolute right-0 top-0 hidden opacity-20 lg:block"
+      />
+    </section>
+  )
+}
+
+function Step({ icon, title, text, number }: { icon: string; title: string; text: string; number: string }) {
+  return (
+    <div className="step_block flex flex-col items-center text-center">
+      <Image src={icon} alt={title} width={64} height={64} className="mb-3 h-16 w-16" />
+      <h4 className="mb-1 text-sm font-semibold text-text-dark">{title}</h4>
+      <p className="mb-2 text-xs leading-relaxed text-text-medium">{text}</p>
+      <p className="text-xs uppercase text-text-muted">step</p>
+      <p className="text-3xl font-bold text-brand-blue opacity-20">{number}</p>
+    </div>
+  )
+}
