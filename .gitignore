@@ -48,5 +48,9 @@ next-env.d.ts
 yarn.lock
 pnpm-lock.yaml
 
-# PHP/Laravel vendor (should not be in a Next.js project)
-public/vendor/
+# PHP/Laravel vendor packages (should not be in a Next.js project)
+# Exclude everything inside public/vendor/ ...
+public/vendor/**
+# ... except the theme assets that the Next.js app depends on
+!public/vendor/themes
+!public/vendor/themes/**
