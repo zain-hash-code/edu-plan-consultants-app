@@ -98,6 +98,17 @@ export function UniversitySection() {
                           className="attachment-post-thumbnail size-post-thumbnail wp-post-image"
                           alt={`Edu plan Consultants-${u.title}`}
                           loading="lazy"
+                          onLoad={(e) => {
+                            const img = e.currentTarget
+                            console.log(
+                              `[UniversitySection] LOADED title="${u.title}" src="${img.src}" naturalSize=${img.naturalWidth}x${img.naturalHeight}`,
+                            )
+                          }}
+                          onError={(e) => {
+                            console.error(
+                              `[UniversitySection] FAILED to load title="${u.title}" src="${e.currentTarget.src}"`,
+                            )
+                          }}
                         />
                       ) : (
                         <div style={{ background: '#eee', width: '100%', height: 200 }} />

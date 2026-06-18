@@ -20,7 +20,9 @@ export async function GET(request: NextRequest) {
   for (const buildUrl of CANDIDATES) {
     const upstreamUrl = buildUrl(clean)
     try {
-      const res = await fetch(upstreamUrl, { next: { revalidate: 86400 } })
+      // TEMP (debugging wrong-image issue): bypass Next's data cache so every
+      // request hits the real upstream and we get an honest log line.
+      const res = await fetch(upstreamUrl, { cache: 'no-store' })
       const upstreamContentType = res.headers.get('content-type') || ''
       const upstreamContentLength = res.headers.get('content-length') || 'unknown'
       console.log(
@@ -48,7 +50,10 @@ export async function GET(request: NextRequest) {
       return new NextResponse(buf, {
         headers: {
           'Content-Type': contentType,
-          'Cache-Control': 'public, max-age=86400, stale-while-revalidate=604800',
+          // `private` (not `public`) — keeps per-browser caching but stops Netlify's
+          // shared CDN from caching/reusing one image's bytes for a different ?path=
+          // value, which is what was causing the same photo to render everywhere.
+          'Cache-Control': 'private, max-age=86400, stale-while-revalidate=604800',
         },
       })
     } catch (err) {

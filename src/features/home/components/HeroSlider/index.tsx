@@ -46,6 +46,19 @@ export function HeroSlider() {
   const active = streams[activeIndex]
   const heroImg = active.hero_img ?? ''
 
+  useEffect(() => {
+    if (!heroImg) return
+    console.log(`[HeroSlider] stream="${active.name}" heroImg src="${heroImg}"`)
+    const probe = new Image()
+    probe.onload = () =>
+      console.log(
+        `[HeroSlider] LOADED stream="${active.name}" src="${heroImg}" naturalSize=${probe.naturalWidth}x${probe.naturalHeight}`,
+      )
+    probe.onerror = () =>
+      console.error(`[HeroSlider] FAILED to load stream="${active.name}" src="${heroImg}"`)
+    probe.src = heroImg
+  }, [heroImg, active.name])
+
   return (
     <>
       <section
