@@ -39,15 +39,11 @@ export function HeroSlider() {
     if (activeIndex >= streams.length && streams.length > 0) setActiveIndex(0)
   }, [streams.length, activeIndex])
 
-  if (isLoading || streams.length === 0) return <HeroSkeleton />
-
-  const goNext = () => setActiveIndex((i) => (i + 1) % streams.length)
-  const goPrev = () => setActiveIndex((i) => (i - 1 + streams.length) % streams.length)
   const active = streams[activeIndex]
-  const heroImg = active.hero_img ?? ''
+  const heroImg = active?.hero_img ?? ''
 
   useEffect(() => {
-    if (!heroImg) return
+    if (!heroImg || !active) return
     console.log(`[HeroSlider] stream="${active.name}" heroImg src="${heroImg}"`)
     const probe = new Image()
     probe.onload = () =>
@@ -57,7 +53,12 @@ export function HeroSlider() {
     probe.onerror = () =>
       console.error(`[HeroSlider] FAILED to load stream="${active.name}" src="${heroImg}"`)
     probe.src = heroImg
-  }, [heroImg, active.name])
+  }, [heroImg, active])
+
+  if (isLoading || streams.length === 0) return <HeroSkeleton />
+
+  const goNext = () => setActiveIndex((i) => (i + 1) % streams.length)
+  const goPrev = () => setActiveIndex((i) => (i - 1 + streams.length) % streams.length)
 
   return (
     <>
