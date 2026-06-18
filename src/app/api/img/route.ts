@@ -15,14 +15,35 @@ export async function GET(request: NextRequest) {
   if (!path) return new NextResponse(null, { status: 400 })
 
   const clean = path.replace(/^\/+/, '')
+  console.log(`[api/img] requested path="${path}" clean="${clean}"`)
 
   for (const buildUrl of CANDIDATES) {
+    const upstreamUrl = buildUrl(clean)
     try {
-      const res = await fetch(buildUrl(clean), { next: { revalidate: 86400 } })
+      const res = await fetch(upstreamUrl, { next: { revalidate: 86400 } })
+      const upstreamContentType = res.headers.get('content-type') || ''
+      const upstreamContentLength = res.headers.get('content-length') || 'unknown'
+      console.log(
+        `[api/img] tried="${upstreamUrl}" status=${res.status} ok=${res.ok} content-type="${upstreamContentType}" content-length=${upstreamContentLength}`,
+      )
+
       if (!res.ok) continue
 
+      // Guard against upstream returning a 200 HTML/JSON fallback page
+      // (e.g. a generic error/placeholder response) instead of real image bytes.
+      if (!upstreamContentType.startsWith('image/') && !inferType(clean)) {
+        console.warn(
+          `[api/img] SUSPICIOUS: upstream returned 200 but content-type="${upstreamContentType}" is not an image for path="${clean}" url="${upstreamUrl}" — skipping candidate`,
+        )
+        continue
+      }
+
       const buf = await res.arrayBuffer()
-      const contentType = inferType(clean) || res.headers.get('content-type') || 'application/octet-stream'
+      const contentType = inferType(clean) || upstreamContentType || 'application/octet-stream'
+
+      console.log(
+        `[api/img] SUCCESS path="${clean}" served from="${upstreamUrl}" bytes=${buf.byteLength} content-type="${contentType}"`,
+      )
 
       return new NextResponse(buf, {
         headers: {
@@ -30,11 +51,13 @@ export async function GET(request: NextRequest) {
           'Cache-Control': 'public, max-age=86400, stale-while-revalidate=604800',
         },
       })
-    } catch {
+    } catch (err) {
+      console.error(`[api/img] FETCH ERROR for url="${upstreamUrl}":`, err)
       continue
     }
   }
 
+  console.warn(`[api/img] ALL CANDIDATES FAILED for path="${clean}" — returning 404`)
   return new NextResponse(null, { status: 404 })
 }
 
