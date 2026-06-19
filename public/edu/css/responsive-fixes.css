@@ -1,0 +1,267 @@
+/* ============================================================================
+ * responsive-fixes.css — loaded LAST in app/layout.tsx.
+ *
+ * Purpose: mobile/tablet responsiveness fixes that the ported Laravel theme
+ * was missing, WITHOUT editing the original theme CSS or component markup.
+ * Everything here is either (a) scoped to the `mnav-` mobile-drawer classes,
+ * which only ever appear under the hamburger (hidden >991px), or (b) wrapped
+ * in a max-width media query so desktop is never touched.
+ * ========================================================================== */
+
+/* ----------------------------------------------------------------------------
+ * 1. Mobile navigation drawer (replaces the dead hover-only desktop nav).
+ *    The hamburger (#menu) is only visible <=991.99px, so these styles are
+ *    inert on desktop even though they're not media-wrapped.
+ * -------------------------------------------------------------------------- */
+.mnav-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 16, 60, 0.55);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease;
+  z-index: 998;
+}
+.mnav-overlay--open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.mnav-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100dvh;
+  height: 100vh;
+  width: min(86vw, 360px);
+  background: #fff;
+  box-shadow: -8px 0 32px rgba(0, 16, 60, 0.25);
+  transform: translateX(100%);
+  transition: transform 0.28s ease;
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.mnav-drawer--open {
+  transform: translateX(0);
+}
+
+.mnav-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #e6e9f2;
+  flex: 0 0 auto;
+}
+.mnav-logo {
+  height: 40px;
+  width: auto;
+  max-width: 70%;
+}
+.mnav-close {
+  appearance: none;
+  border: 0;
+  background: #f1f4fb;
+  color: #00379d;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  font-size: 1.05rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.mnav-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 0.5rem 0 1.5rem;
+}
+
+.mnav-list,
+.mnav-sublist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.mnav-link,
+.mnav-summary,
+.mnav-sublink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.85rem 1.15rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #0a2540;
+  text-decoration: none;
+  border-bottom: 1px solid #f0f2f8;
+  cursor: pointer;
+}
+.mnav-link:active,
+.mnav-summary:active,
+.mnav-sublink:active {
+  background: #f5f7fd;
+}
+
+.mnav-group > .mnav-summary {
+  list-style: none;
+}
+.mnav-group > .mnav-summary::-webkit-details-marker {
+  display: none;
+}
+.mnav-chevron {
+  transition: transform 0.2s ease;
+  font-size: 0.8rem;
+  color: #00379d;
+}
+.mnav-group[open] > .mnav-summary > .mnav-chevron {
+  transform: rotate(180deg);
+}
+
+/* Nested levels — progressive indent + lighter weight */
+.mnav-sublist .mnav-sublink,
+.mnav-sublist .mnav-summary {
+  padding-left: 1.9rem;
+  font-weight: 500;
+  font-size: 0.9rem;
+  background: #fafbfe;
+}
+.mnav-sublist .mnav-sublist .mnav-sublink,
+.mnav-sublist .mnav-sublist .mnav-summary {
+  padding-left: 2.6rem;
+  background: #f5f7fd;
+}
+.mnav-sublist .mnav-sublist .mnav-sublist .mnav-sublink,
+.mnav-sublist .mnav-sublist .mnav-sublist .mnav-summary {
+  padding-left: 3.3rem;
+}
+.mnav-summary--sub {
+  font-weight: 600;
+}
+.mnav-muted {
+  color: #8a93a6;
+  cursor: default;
+}
+
+.mnav-apply {
+  display: block;
+  width: calc(100% - 2.3rem);
+  margin: 1.1rem 1.15rem 0;
+  padding: 0.85rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: linear-gradient(90deg, #e30613, #b00510);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+/* ----------------------------------------------------------------------------
+ * 2. Home hero slider — the theme's mobile layout positions the hero text with
+ *    a 385px margin / absolute blocks inside a section that collapses to ~370px,
+ *    so the title + "Edu plan Consultants" bled down over the form section.
+ *    On mobile we render the hero as a clean, in-flow centered layout over the
+ *    stream photo (with a legibility scrim) and drop the fragile decorative
+ *    transforms that bleed. Desktop (>991px) is untouched.
+ * -------------------------------------------------------------------------- */
+@media screen and (max-width: 991.99px) {
+  .header-slider {
+    position: relative;
+    overflow: hidden;
+    background-size: cover !important;
+    background-position: center !important;
+    padding: 1.75rem 1.1rem 2.25rem !important;
+    display: flex;
+    flex-direction: column;
+  }
+  /* Dark scrim so white text stays legible over any photo */
+  .header-slider::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 18, 56, 0.35), rgba(0, 40, 120, 0.8));
+    z-index: 0;
+    border-radius: inherit;
+  }
+  .header-slider > * {
+    position: relative;
+    z-index: 1;
+  }
+  /* Hide the fragile rotated/skewed blue shape + decorative arrows that overflow */
+  .header-slider .rectangle-decorate_container,
+  .header-slider > .arrow-decorate,
+  .header-slider .rectangle-decorate-block__arr-transparent,
+  .header-slider .rectangle-decorate-block__arr-white {
+    display: none !important;
+  }
+  /* Bring the hero content + active block back into normal flow */
+  .header-slider .header-slider__content {
+    margin-top: 0 !important;
+    padding: 0 !important;
+  }
+  .header-slider .header-slider__content .header-slider__block {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    transform: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto 1rem !important;
+    text-align: center;
+  }
+  .header-slider .header-slider__mail-title {
+    font-size: 2.1rem !important;
+    margin-top: 0 !important;
+    line-height: 1.15;
+  }
+  .header-slider .header-slider__subtitle,
+  .header-slider .header-subtitle-decorate {
+    font-size: 1.25rem !important;
+  }
+  .header-slider .subtitle-wrap {
+    justify-content: center;
+  }
+  .header-slider__info.js-info {
+    height: auto !important;
+    margin: 0.6rem 0 1rem !important;
+    overflow: visible;
+  }
+  /* Center the slider dots/arrows row */
+  .header-slider .header-slider__content .header-slider__nav {
+    margin-top: 0.5rem;
+    justify-content: center;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+ * 3. Generic safety net: stop common wide elements from forcing horizontal
+ *    scroll on phones. (overflow-x is already hidden on body, this prevents
+ *    layout being pushed.)
+ * -------------------------------------------------------------------------- */
+@media screen and (max-width: 575.99px) {
+  .container {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+  /* Media embeds / tables inside CMS content */
+  .ck-content img,
+  .ck-content iframe,
+  .ck-content table {
+    max-width: 100% !important;
+    height: auto;
+  }
+  .ck-content {
+    overflow-x: auto;
+  }
+  /* Admission banner sometimes overruns on the right on narrow stream pages */
+  .admission-banner,
+  .admission-banner img {
+    max-width: 100%;
+  }
+}

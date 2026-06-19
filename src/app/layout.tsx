@@ -69,6 +69,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css"
         />
+        {/* Mobile/tablet responsiveness fixes + mobile nav drawer — MUST load
+            last so it can override the theme. Scoped to mnav-* classes and
+            max-width media queries, so desktop layout is untouched. */}
+        <link rel="stylesheet" href="/edu/css/responsive-fixes.css" />
       </head>
       <body suppressHydrationWarning>
         {/* Triple-ring page loader — matches the .header_preloader_container

@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useSettings } from '@/features/settings/hooks'
 import { NeetUgMenu } from './NeetUgMenu'
+import { MobileNav } from './MobileNav'
 
 /* eslint-disable @next/next/no-img-element */
 
@@ -66,6 +67,7 @@ const FALLBACK = {
 
 export function Header() {
   const [isSticky, setIsSticky] = useState(false)
+  const [mobileNavOpen, setMobileNavOpen] = useState(false)
   const { data: settings } = useSettings()
 
   // Pull live values from the API, falling back to the constants above
@@ -373,7 +375,15 @@ export function Header() {
                   </a>
                 </li>
                 <li className="social-links-item">
-                  <div id="menu" className="menu">
+                  <div
+                    id="menu"
+                    className="menu"
+                    role="button"
+                    tabIndex={0}
+                    aria-label="Open menu"
+                    aria-expanded={mobileNavOpen}
+                    onClick={() => setMobileNavOpen((o) => !o)}
+                  >
                     <img className="social-links-icon" src="/vendor/themes/edu/img/icons/menu.svg" loading="lazy" alt="menu" />
                     <img className="social-links-icon" src="/vendor/themes/edu/img/icons/menu_not.svg" loading="lazy" alt="menu" />
                   </div>
@@ -394,6 +404,16 @@ export function Header() {
           </div>
         </div>
       </header>
+
+      <MobileNav
+        open={mobileNavOpen}
+        onClose={() => setMobileNavOpen(false)}
+        streams={STREAMS}
+        countries={COUNTRIES}
+        pages={PAGES}
+        logo={HEADER_LOGO}
+        onApply={openDialog}
+      />
     </>
   )
 }
