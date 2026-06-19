@@ -15,20 +15,20 @@ const TOP_UNIS_BY_COUNTRY: { country: string; unis: { title: string; picture: st
     unis: [
       { title: 'Sechenov University',         picture: '/images/innerbanner4.jpg' },
       { title: 'Kazan Federal University',    picture: '/images/innerbanner5.jpg' },
-      { title: 'Perm State Medical University',picture: '/images/innerbanner8.jpg' },
+      { title: 'Perm State Medical University',picture: '/images/innerbanner10.jpg' },
     ],
   },
   {
     country: 'MBBS In Uzbekistan',
     unis: [
-      { title: 'Tashkent Medical Academy',          picture: '/images/innerbanner6.jpg' },
-      { title: 'Samarkand State Medical University',picture: '/images/innerbanner9.jpg' },
+      { title: 'Tashkent Medical Academy',          picture: '/images/innerbanner11.jpg' },
+      { title: 'Samarkand State Medical University',picture: '/images/innerbanner12.jpg' },
     ],
   },
   {
     country: 'MBBS In Georgia',
     unis: [
-      { title: 'Tbilisi State Medical University', picture: '/images/innerbanner7.jpg' },
+      { title: 'Tbilisi State Medical University', picture: '/images/innerbanner13.jpg' },
     ],
   },
 ]

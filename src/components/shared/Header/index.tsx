@@ -356,7 +356,7 @@ export function Header() {
               <ul className="social-links-list social-links-list--mobile" style={{ alignItems: 'center' }}>
                 <li className="social-links-item">
                   <a href={`https://wa.me/${WHATSAPP}`} rel="nofollow" className="social-links-link">
-                    <img className="social-links-icon" src="/vendor/themes/edu/img/icons/whatsapp%20blue.svg" loading="lazy" alt="Edu Plan Consultants" />
+                    <img className="social-links-icon" src="/vendor/themes/edu/img/icons/whatsapp-blue.svg" loading="lazy" alt="Edu Plan Consultants" />
                   </a>
                 </li>
                 <li className="social-links-item">
@@ -371,7 +371,7 @@ export function Header() {
                 </li>
                 <li className="social-links-item">
                   <a href={YOUTUBE} rel="nofollow" className="social-links-link">
-                    <img className="social-links-icon" src="/vendor/themes/edu/img/icons/youtube%20blue.svg" loading="lazy" alt="Edu Plan Consultants" />
+                    <img className="social-links-icon" src="/vendor/themes/edu/img/icons/youtube-blue.svg" loading="lazy" alt="Edu Plan Consultants" />
                   </a>
                 </li>
                 <li className="social-links-item">

@@ -163,15 +163,22 @@
 }
 
 /* ----------------------------------------------------------------------------
- * 2. Home hero slider — the theme's mobile layout positions the hero text with
- *    a 385px margin / absolute blocks inside a section that collapses to ~370px,
- *    so the title + "Edu plan Consultants" bled down over the form section.
- *    On mobile we render the hero as a clean, in-flow centered layout over the
- *    stream photo (with a legibility scrim) and drop the fragile decorative
- *    transforms that bleed. Desktop (>991px) is untouched.
+ * 2. Home hero slider ONLY.
+ *
+ *    IMPORTANT: the home hero (HeroSlider) and every inner-page banner
+ *    (HeroPage) share the `.header-slider` class. The inner pages add
+ *    `.single_page` and already have their own correct mobile styling, so every
+ *    rule here is scoped with `:not(.single_page)` to avoid touching them.
+ *
+ *    The theme's mobile layout positioned the home hero text with a 385px
+ *    margin / absolute blocks inside a section that collapses to ~370px, so the
+ *    title + "Edu plan Consultants" bled down over the form section. On mobile
+ *    we render it as a clean, in-flow centered layout over the stream photo
+ *    (with a legibility scrim) and drop the fragile decorative transforms that
+ *    bleed. Desktop (>991px) is untouched.
  * -------------------------------------------------------------------------- */
 @media screen and (max-width: 991.99px) {
-  .header-slider {
+  .header-slider:not(.single_page) {
     position: relative;
     overflow: hidden;
     background-size: cover !important;
@@ -181,7 +188,7 @@
     flex-direction: column;
   }
   /* Dark scrim so white text stays legible over any photo */
-  .header-slider::after {
+  .header-slider:not(.single_page)::after {
     content: '';
     position: absolute;
     inset: 0;
@@ -189,23 +196,23 @@
     z-index: 0;
     border-radius: inherit;
   }
-  .header-slider > * {
+  .header-slider:not(.single_page) > * {
     position: relative;
     z-index: 1;
   }
   /* Hide the fragile rotated/skewed blue shape + decorative arrows that overflow */
-  .header-slider .rectangle-decorate_container,
-  .header-slider > .arrow-decorate,
-  .header-slider .rectangle-decorate-block__arr-transparent,
-  .header-slider .rectangle-decorate-block__arr-white {
+  .header-slider:not(.single_page) .rectangle-decorate_container,
+  .header-slider:not(.single_page) > .arrow-decorate,
+  .header-slider:not(.single_page) .rectangle-decorate-block__arr-transparent,
+  .header-slider:not(.single_page) .rectangle-decorate-block__arr-white {
     display: none !important;
   }
   /* Bring the hero content + active block back into normal flow */
-  .header-slider .header-slider__content {
+  .header-slider:not(.single_page) .header-slider__content {
     margin-top: 0 !important;
     padding: 0 !important;
   }
-  .header-slider .header-slider__content .header-slider__block {
+  .header-slider:not(.single_page) .header-slider__content .header-slider__block {
     position: relative !important;
     top: auto !important;
     left: auto !important;
@@ -215,32 +222,102 @@
     margin: 0 auto 1rem !important;
     text-align: center;
   }
-  .header-slider .header-slider__mail-title {
+  .header-slider:not(.single_page) .header-slider__mail-title {
     font-size: 2.1rem !important;
     margin-top: 0 !important;
     line-height: 1.15;
   }
-  .header-slider .header-slider__subtitle,
-  .header-slider .header-subtitle-decorate {
+  .header-slider:not(.single_page) .header-slider__subtitle,
+  .header-slider:not(.single_page) .header-subtitle-decorate {
     font-size: 1.25rem !important;
   }
-  .header-slider .subtitle-wrap {
+  .header-slider:not(.single_page) .subtitle-wrap {
     justify-content: center;
   }
-  .header-slider__info.js-info {
+  .header-slider:not(.single_page) .header-slider__info.js-info {
     height: auto !important;
     margin: 0.6rem 0 1rem !important;
     overflow: visible;
   }
   /* Center the slider dots/arrows row */
-  .header-slider .header-slider__content .header-slider__nav {
+  .header-slider:not(.single_page) .header-slider__content .header-slider__nav {
     margin-top: 0.5rem;
     justify-content: center;
   }
 }
 
 /* ----------------------------------------------------------------------------
- * 3. Generic safety net: stop common wide elements from forcing horizontal
+ * 3. Course / university list cards (inner pages: /stream/*, /MBBS-In-*).
+ *
+ *    Root cause: the React markup wraps the list in an extra `.paragraph`
+ *    element, so the theme's mobile card rules (which use the direct-child
+ *    selector `.about-text > .universities_head_list ...`) never match — the
+ *    card keeps its DESKTOP size while the thumbnail (matched via a descendant
+ *    selector) still gets mobile `position:absolute; left:0`. With no
+ *    `position:relative` on the card, the thumbnail anchored to the wrong
+ *    ancestor and floated up over the AdmissionBanner, leaving the cards
+ *    image-less.
+ *
+ *    Fix: re-apply the intended mobile row layout using descendant selectors
+ *    that match the actual DOM, and anchor the thumbnail to its own card.
+ * -------------------------------------------------------------------------- */
+@media screen and (max-width: 991.99px) {
+  .about-section .universities_head_list {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .about-section .universities_head_list .universities_item {
+    position: relative !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 5.25rem;
+    margin: 0 !important;
+    padding: 0.5rem 1rem 0.5rem 7rem !important; /* left room for the thumbnail */
+    display: flex;
+    align-items: center;
+  }
+  /* Thumbnail: anchored to the card's left edge, fully clipped */
+  .about-section .universities_head_list .universities_item .container_thumbnail {
+    position: absolute !important;
+    left: 0.75rem !important;
+    top: 50% !important;
+    transform: translateY(-50%);
+    margin: 0 !important;
+    width: 5.25rem !important;
+    height: 4.25rem !important;
+    overflow: hidden !important;
+    border-radius: 0.6rem;
+  }
+  .about-section .universities_head_list .universities_item .container_thumbnail .container_thumbnail_help {
+    width: 100% !important;
+    height: 100% !important;
+    overflow: hidden;
+    border-radius: 0.6rem;
+  }
+  .about-section .universities_head_list .universities_item .container_thumbnail img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover;
+    position: static !important;
+    transform: none !important;
+  }
+  /* Title + button column */
+  .about-section .universities_head_list .slider-item__content {
+    width: 100%;
+    padding: 0 !important;
+  }
+  .about-section .universities_head_list .universities_item .slider-item__header {
+    font-size: 0.95rem !important;
+    line-height: 1.25;
+    text-align: left;
+  }
+  .about-section .universities_head_list .universities_item .slider-item__btn {
+    margin-top: 0.4rem;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+ * 4. Generic safety net: stop common wide elements from forcing horizontal
  *    scroll on phones. (overflow-x is already hidden on body, this prevents
  *    layout being pushed.)
  * -------------------------------------------------------------------------- */
