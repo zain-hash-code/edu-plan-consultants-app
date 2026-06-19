@@ -7,6 +7,7 @@
  */
 
 import { fixApiImageUrl } from '@/lib/fixApiImageUrl'
+import { pathFromUrl } from '@/lib/pathFromUrl'
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? 'https://api.epcsecure.in/api/v1'
 
@@ -48,16 +49,6 @@ interface RawItem {
   frontend_url?: string | null
   schema?: unknown
   faqs?: unknown
-}
-
-/** Pathname of a frontend_url, trailing slash stripped — null if unparseable. */
-function pathOf(url: string | null | undefined): string | null {
-  if (!url) return null
-  try {
-    return new URL(url).pathname.replace(/\/+$/, '')
-  } catch {
-    return null
-  }
 }
 
 function normalizeFaqs(raw: unknown): NeetUgDetailFaq[] {
@@ -112,7 +103,7 @@ export async function getNeetUgByPath(segments: string[]): Promise<NeetUgDetail 
   const target = `/${segments.join('/')}`.replace(/\/+$/, '')
   try {
     const items = await fetchItems(endpoint)
-    const match = items.find((it) => pathOf(it.frontend_url) === target)
+    const match = items.find((it) => pathFromUrl(it.frontend_url) === target)
     return match ? normalize(match) : null
   } catch {
     return null

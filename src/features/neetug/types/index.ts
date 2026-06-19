@@ -14,7 +14,7 @@ export interface NeetUgYear {
   year: string
   /** e.g. "neet-ug-2026" */
   slug: string
-  /** Canonical production URL for the year landing page. */
+  /** Relative path (derived from the API's `frontend_url`) — used as the menu link href. */
   frontend_url: string
 }
 
@@ -24,7 +24,7 @@ export interface NeetUgPage {
   year_id: number
   title: string
   slug: string
-  /** Canonical production URL — used directly as the menu link href. */
+  /** Relative path (derived from the API's `frontend_url`) — used as the menu link href. */
   frontend_url: string
   year: NeetUgYear
 }
@@ -40,7 +40,7 @@ export interface NeetUgState {
   year_id: number
   title: string
   slug: string
-  /** Canonical production URL — used directly as the menu link href. */
+  /** Relative path (derived from the API's `frontend_url`) — used as the menu link href. */
   frontend_url: string
   /** true = special region (AFMC, AIIMS, All India Quota, …); false = normal state/UT. */
   is_special_region: boolean
@@ -57,7 +57,7 @@ export interface NeetUgCategoryPage {
   category_type: string
   /** Human label shown in the menu, e.g. "Cut Off", "Hospital Details". */
   category_label: string
-  /** Canonical production URL — used directly as the menu link href. */
+  /** Relative path (derived from the API's `frontend_url`) — used as the menu link href. */
   frontend_url: string
   /** Parent state slug — used to nest under the matching state (states carry no id). */
   state_slug: string

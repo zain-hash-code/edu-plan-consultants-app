@@ -5,10 +5,13 @@
  *   { success, status, message, data: { items: [...] } }
  *
  * Drives the first level of the NEET UG navbar dropdown (Year → year pages).
- * The menu links use each item's `frontend_url` directly.
+ * The API's `frontend_url` is a full URL hardcoded to its own production
+ * domain — stripped down to just the path here so menu links stay relative
+ * and work on whatever domain is actually serving the app.
  */
 
 import { apiGet, type ApiListData } from '@/services/api-client'
+import { pathFromUrl } from '@/lib/pathFromUrl'
 import type {
   NeetUgCategoryPage,
   NeetUgPage,
@@ -34,8 +37,8 @@ export async function getNeetUgPages(): Promise<NeetUgPage[]> {
     year_id: p.year_id,
     title: p.title,
     slug: p.slug,
-    frontend_url: p.frontend_url,
-    year: p.year,
+    frontend_url: pathFromUrl(p.frontend_url) ?? p.frontend_url,
+    year: { ...p.year, frontend_url: pathFromUrl(p.year.frontend_url) ?? p.year.frontend_url },
   }))
 }
 
@@ -78,7 +81,7 @@ export async function getNeetUgStates(): Promise<NeetUgState[]> {
     year_id: s.year_id,
     title: s.title,
     slug: s.slug,
-    frontend_url: s.frontend_url,
+    frontend_url: pathFromUrl(s.frontend_url) ?? s.frontend_url,
     is_special_region: s.is_special_region,
   }))
 }
@@ -126,7 +129,7 @@ export async function getNeetUgStateContentPages(): Promise<NeetUgCategoryPage[]
     slug: c.slug,
     category_type: c.category_type,
     category_label: c.category_label,
-    frontend_url: c.frontend_url,
+    frontend_url: pathFromUrl(c.frontend_url) ?? c.frontend_url,
     state_slug: c.state?.slug ?? '',
   }))
 }
