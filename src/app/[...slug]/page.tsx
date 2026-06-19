@@ -6,13 +6,14 @@ import { AdmissionDialog } from '@/components/shared/AdmissionDialog'
 import { WhatsAppChat } from '@/components/shared/WhatsAppChat'
 import { NeetUgContent } from '@/features/neetug/components/NeetUgContent'
 import { getNeetUgByPath } from '@/features/neetug/api/detail'
+import { CmsPageContent } from '@/features/pages/components/CmsPageContent'
+import { endpointForSlug, cmsMetadata, safeGetCmsPageServer } from '@/features/pages/api'
 
 interface Props {
   params: Promise<{ slug: string[] }>
 }
 
-/** Only NEET UG paths (1–3 segments, first starting with `neet-ug-`) are handled
- *  here; anything else falls through to a 404 as before. */
+/** NEET UG paths (1–3 segments, first starting with `neet-ug-`). */
 function isNeetUgPath(segments: string[]): boolean {
   return (
     segments.length >= 1 &&
@@ -21,51 +22,95 @@ function isNeetUgPath(segments: string[]): boolean {
   )
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params
-  if (!isNeetUgPath(slug)) return {}
-  const detail = await getNeetUgByPath(slug)
-  if (!detail) return {}
-  const ogImage = detail.metaOgImage ?? detail.banner
-  return {
-    title: detail.metaTitle ?? detail.title,
-    description: detail.metaDescription ?? undefined,
-    ...(detail.metaKeywords ? { keywords: detail.metaKeywords } : {}),
-    ...(detail.frontendUrl ? { alternates: { canonical: detail.frontendUrl } } : {}),
-    openGraph: {
-      title: detail.metaTitle ?? detail.title,
-      description: detail.metaDescription ?? undefined,
-      ...(detail.frontendUrl ? { url: detail.frontendUrl } : {}),
-      ...(ogImage ? { images: [ogImage] } : {}),
-    },
-  }
+/** CMS pages — single lowercase segment, e.g. `/about-epc`, `/visa-assistance`. */
+function cmsEndpointForPath(segments: string[]): string | null {
+  if (segments.length !== 1) return null
+  return endpointForSlug(segments[0])
 }
 
-export default async function NeetUgCatchAllPage({ params }: Props) {
+const prettify = (slug: string) => decodeURIComponent(slug).replace(/-/g, ' ')
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
-  if (!isNeetUgPath(slug)) notFound()
 
-  const detail = await getNeetUgByPath(slug)
-  if (!detail) notFound()
+  if (isNeetUgPath(slug)) {
+    const detail = await getNeetUgByPath(slug)
+    if (!detail) return {}
+    const ogImage = detail.metaOgImage ?? detail.banner
+    return {
+      title: detail.metaTitle ?? detail.title,
+      description: detail.metaDescription ?? undefined,
+      ...(detail.metaKeywords ? { keywords: detail.metaKeywords } : {}),
+      ...(detail.frontendUrl ? { alternates: { canonical: detail.frontendUrl } } : {}),
+      openGraph: {
+        title: detail.metaTitle ?? detail.title,
+        description: detail.metaDescription ?? undefined,
+        ...(detail.frontendUrl ? { url: detail.frontendUrl } : {}),
+        ...(ogImage ? { images: [ogImage] } : {}),
+      },
+    }
+  }
 
-  return (
-    <>
-      {detail.schema && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(detail.schema) }}
+  const cmsEndpoint = cmsEndpointForPath(slug)
+  if (cmsEndpoint) {
+    const fallbackMeta: Metadata = { title: `${prettify(slug[0])} - Edu Plan Consultants` }
+    return cmsMetadata(cmsEndpoint, fallbackMeta)
+  }
+
+  return {}
+}
+
+export default async function CatchAllPage({ params }: Props) {
+  const { slug } = await params
+
+  if (isNeetUgPath(slug)) {
+    const detail = await getNeetUgByPath(slug)
+    if (!detail) notFound()
+
+    return (
+      <>
+        {detail.schema && (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(detail.schema) }}
+          />
+        )}
+        <Header />
+        <NeetUgContent
+          title={detail.title}
+          banner={detail.banner}
+          html={detail.html}
+          faqs={detail.faqs}
         />
-      )}
-      <Header />
-      <NeetUgContent
-        title={detail.title}
-        banner={detail.banner}
-        html={detail.html}
-        faqs={detail.faqs}
-      />
-      <Footer />
-      <AdmissionDialog />
-      <WhatsAppChat />
-    </>
-  )
+        <Footer />
+        <AdmissionDialog />
+        <WhatsAppChat />
+      </>
+    )
+  }
+
+  const cmsEndpoint = cmsEndpointForPath(slug)
+  if (cmsEndpoint) {
+    // Fetch server-side only for schema JSON-LD injection.
+    // Next.js deduplicates this fetch with the one inside cmsMetadata above.
+    const page = await safeGetCmsPageServer(cmsEndpoint)
+
+    return (
+      <>
+        {page?.schema && (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(page.schema) }}
+          />
+        )}
+        <Header />
+        <CmsPageContent slug={slug[0]} />
+        <Footer />
+        <AdmissionDialog />
+        <WhatsAppChat />
+      </>
+    )
+  }
+
+  notFound()
 }

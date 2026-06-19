@@ -116,7 +116,7 @@ export function QuickSideNav() {
           <ul className="admission-form__list">
             {QUICK_NAV.map((n) => (
               <li key={n.slug} className="admission-form__item">
-                <a className="admission-form__link" rel="canonical" href={`/page/${n.slug}`}>
+                <a className="admission-form__link" rel="canonical" href={`/${n.slug.toLowerCase()}`}>
                   {n.label}
                 </a>
               </li>

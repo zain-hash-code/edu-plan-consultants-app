@@ -11,7 +11,7 @@ import { Footer } from '@/components/shared/Footer'
 import { AdmissionDialog } from '@/components/shared/AdmissionDialog'
 import { WhatsAppChat } from '@/components/shared/WhatsAppChat'
 
-const slug = (s: string) => s.replace(/\s+/g, '-')
+const slug = (s: string) => s.replace(/\s+/g, '-').toLowerCase()
 
 export function HomePageClient() {
   const year = new Date().getFullYear()
@@ -194,8 +194,8 @@ export function HomePageClient() {
                 </p>
               </div>
               <div className="benefits_buttons">
-                <a href={`/page/${slug('CAREER COUNSELLING')}`} className="btn benefits_left_btn btn--university-active">Counselling</a>
-                <a href={`/page/${slug('ABOUT EPC')}`} className="btn benefits_right_btn">More Details →</a>
+                <a href={`/${slug('CAREER COUNSELLING')}`} className="btn benefits_left_btn btn--university-active">Counselling</a>
+                <a href={`/${slug('ABOUT EPC')}`} className="btn benefits_right_btn">More Details →</a>
               </div>
             </div>
             <div className="benefits_content_bottom_container">

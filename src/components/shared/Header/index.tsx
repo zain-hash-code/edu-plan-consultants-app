@@ -51,7 +51,7 @@ const PAGES = [
   { name: 'FAQs' },                  // 11 — DB has it as 'FAQs' (lowercase 's')
 ]
 
-const slug = (s: string) => s.replace(/\s+/g, '-')
+const slug = (s: string) => s.replace(/\s+/g, '-').toLowerCase()
 
 /** Fallback contact info — used while the /settings API request is in flight
  *  on the very first page load, so the header doesn't look empty. */
@@ -223,9 +223,9 @@ export function Header() {
                       <a href="#" className="header__link speech-text">WHO WE ARE</a>
                       <div className="hover-items">
                         <ul className="hover-items__list">
-                          <li className="subitem"><a className="subitem-link speech-text" href={`/page/${slug(PAGES[0].name)}`} rel="canonical">ABOUT EPC</a></li>
-                          <li className="subitem"><a className="subitem-link speech-text" href={`/page/${slug(PAGES[1].name)}`} rel="canonical">DIRECTORS MESSAGE</a></li>
-                          <li className="subitem"><a className="subitem-link speech-text" href={`/page/${slug(PAGES[2].name)}`} rel="canonical">CSR</a></li>
+                          <li className="subitem"><a className="subitem-link speech-text" href={`/${slug(PAGES[0].name)}`} rel="canonical">ABOUT EPC</a></li>
+                          <li className="subitem"><a className="subitem-link speech-text" href={`/${slug(PAGES[1].name)}`} rel="canonical">DIRECTORS MESSAGE</a></li>
+                          <li className="subitem"><a className="subitem-link speech-text" href={`/${slug(PAGES[2].name)}`} rel="canonical">CSR</a></li>
                         </ul>
                       </div>
                     </li>
@@ -234,14 +234,14 @@ export function Header() {
                       <Link href="/" className="header__link speech-text">SERVICES</Link>
                       <div className="hover-items">
                         <ul className="hover-items__list">
-                          <li className="subitem"><a className="subitem-link speech-text" href={`/page/${slug(PAGES[3].name)}`} rel="canonical">CAREER COUNSELLING</a></li>
-                          <li className="subitem"><a className="subitem-link speech-text" href={`/page/${slug(PAGES[4].name)}`} rel="canonical">UNIVERSITY SELECTION</a></li>
-                          <li className="subitem"><a className="subitem-link speech-text" href={`/page/${slug(PAGES[5].name)}`} rel="canonical">ADMISSION GUIDANCE</a></li>
-                          <li className="subitem"><a className="subitem-link speech-text" href={`/page/${slug(PAGES[6].name)}`} rel="canonical">FINANCE ASSISTANCE</a></li>
-                          <li className="subitem"><a className="subitem-link speech-text" href={`/page/${slug(PAGES[7].name)}`} rel="canonical">SCHOLARSHIPS GUIDANCE</a></li>
-                          <li className="subitem"><a className="subitem-link speech-text" href={`/page/${slug(PAGES[8].name)}`} rel="canonical">TRAVELING ASSISTANCE</a></li>
-                          <li className="subitem"><a className="subitem-link speech-text" href={`/page/${slug(PAGES[9].name)}`} rel="canonical">PRE DEPATURE GUIDANCE</a></li>
-                          <li className="subitem"><a className="subitem-link speech-text" href={`/page/${slug(PAGES[10].name)}`} rel="canonical">VISA ASSISTANCE</a></li>
+                          <li className="subitem"><a className="subitem-link speech-text" href={`/${slug(PAGES[3].name)}`} rel="canonical">CAREER COUNSELLING</a></li>
+                          <li className="subitem"><a className="subitem-link speech-text" href={`/${slug(PAGES[4].name)}`} rel="canonical">UNIVERSITY SELECTION</a></li>
+                          <li className="subitem"><a className="subitem-link speech-text" href={`/${slug(PAGES[5].name)}`} rel="canonical">ADMISSION GUIDANCE</a></li>
+                          <li className="subitem"><a className="subitem-link speech-text" href={`/${slug(PAGES[6].name)}`} rel="canonical">FINANCE ASSISTANCE</a></li>
+                          <li className="subitem"><a className="subitem-link speech-text" href={`/${slug(PAGES[7].name)}`} rel="canonical">SCHOLARSHIPS GUIDANCE</a></li>
+                          <li className="subitem"><a className="subitem-link speech-text" href={`/${slug(PAGES[8].name)}`} rel="canonical">TRAVELING ASSISTANCE</a></li>
+                          <li className="subitem"><a className="subitem-link speech-text" href={`/${slug(PAGES[9].name)}`} rel="canonical">PRE DEPATURE GUIDANCE</a></li>
+                          <li className="subitem"><a className="subitem-link speech-text" href={`/${slug(PAGES[10].name)}`} rel="canonical">VISA ASSISTANCE</a></li>
                         </ul>
                       </div>
                     </li>

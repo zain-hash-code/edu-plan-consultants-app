@@ -40,6 +40,16 @@ const nextConfig: NextConfig = {
       },
     ]
   },
+  // CMS pages moved from /page/:slug to /:slug (lowercase). Keep old links working.
+  async redirects() {
+    return [
+      {
+        source: '/page/:slug',
+        destination: '/:slug',
+        permanent: true,
+      },
+    ]
+  },
 }
 
 export default nextConfig

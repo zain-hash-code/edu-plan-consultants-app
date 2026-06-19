@@ -19,7 +19,7 @@ const FALLBACK = {
   MAP: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3300.123!2d74.79!3d34.083!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzTCsDA0JzU5LjkiTiA3NMKwNDknMDkuMyJF!5e0!3m2!1sen!2sin!4v1234567890',
 }
 
-const slug = (s: string) => s.replace(/\s+/g, '-')
+const slug = (s: string) => s.replace(/\s+/g, '-').toLowerCase()
 
 export function Footer() {
   const year = new Date().getFullYear()
@@ -90,10 +90,10 @@ export function Footer() {
             <div className="footer-item footer-item--contact cus_mar_top">
               <ul>
                 <li><h3 className="footer-item__title">Quick links</h3></li>
-                <li className="footer-item__list-item"><a className="footer-item__subtitle footer-item__hover-link" href={`/page/${slug('ABOUT EPC')}`}>WHO WE ARE</a></li>
-                <li className="footer-item__list-item"><a className="footer-item__subtitle footer-item__hover-link" href={`/page/${slug('REFUND POLICY')}`}>REFUND POLICY</a></li>
-                <li className="footer-item__list-item"><a className="footer-item__subtitle footer-item__hover-link" href={`/page/${slug('PRIVACY POLICY')}`}>PRIVACY POLICY</a></li>
-                <li className="footer-item__list-item"><a className="footer-item__subtitle footer-item__hover-link" href={`/page/${slug('TERMS AND CONDITIONS')}`}>TERMS &amp; CONDITIONS</a></li>
+                <li className="footer-item__list-item"><a className="footer-item__subtitle footer-item__hover-link" href={`/${slug('ABOUT EPC')}`}>WHO WE ARE</a></li>
+                <li className="footer-item__list-item"><a className="footer-item__subtitle footer-item__hover-link" href={`/${slug('REFUND POLICY')}`}>REFUND POLICY</a></li>
+                <li className="footer-item__list-item"><a className="footer-item__subtitle footer-item__hover-link" href={`/${slug('PRIVACY POLICY')}`}>PRIVACY POLICY</a></li>
+                <li className="footer-item__list-item"><a className="footer-item__subtitle footer-item__hover-link" href={`/${slug('TERMS AND CONDITIONS')}`}>TERMS &amp; CONDITIONS</a></li>
                 <li className="footer-item__list-item"><Link className="footer-item__subtitle footer-item__hover-link" href="/reach-us">REACH US</Link></li>
               </ul>
             </div>

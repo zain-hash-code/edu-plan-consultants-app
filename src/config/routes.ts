@@ -3,7 +3,7 @@ export const ROUTES = {
   home: '/',
 
   // CMS pages
-  page: (slug: string) => `/page/${slug}`,
+  page: (slug: string) => `/${slug.toLowerCase()}`,
 
   // MBBS Abroad
   mbbsAbroad: '/mbbs/abroad',
