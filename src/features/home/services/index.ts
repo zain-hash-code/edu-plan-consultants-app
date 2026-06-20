@@ -106,24 +106,53 @@ export async function getHomePhotoGallery(): Promise<HomePhoto[]> {
   }))
 }
 
-/** Submit an enquiry form */
-export async function submitEnquiry(_data: {
+type FormResponse = { status?: boolean; success?: boolean; message?: string }
+
+async function postForm(action: string, body: Record<string, string | undefined>): Promise<string> {
+  const res = await fetch(`/api/forms/${action}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  })
+  const json = (await res.json()) as FormResponse
+  const ok = json.status ?? json.success ?? false
+  if (!ok) throw new Error(json.message ?? 'Submission failed')
+  return json.message ?? 'Submitted successfully!'
+}
+
+/** POST /api/forms/enquiry-submit → backend /forms/enquiry-submit */
+export async function submitEnquiry(data: {
   name: string
   email: string
   phone: string
   course: string
-  type: string
+  type?: string
+  country?: string
+  message?: string
 }): Promise<{ success: boolean; message: string }> {
-  await new Promise((resolve) => setTimeout(resolve, 1000))
-  return { success: true, message: 'Enquiry submitted successfully!' }
+  const message = await postForm('enquiry-submit', {
+    name: data.name,
+    phone: data.phone,
+    email: data.email,
+    course: data.course,
+    country: data.country,
+    message: data.message,
+  })
+  return { success: true, message }
 }
 
-/** Submit a feedback form */
-export async function submitFeedback(_data: {
+/** POST /api/forms/contact → backend /forms/contact */
+export async function submitFeedback(data: {
   name: string
   email: string
   message: string
+  phone?: string
 }): Promise<{ success: boolean; message: string }> {
-  await new Promise((resolve) => setTimeout(resolve, 1000))
-  return { success: true, message: 'Feedback submitted successfully!' }
+  const message = await postForm('contact', {
+    name: data.name,
+    email: data.email,
+    phone: data.phone ?? '',
+    message: data.message,
+  })
+  return { success: true, message }
 }

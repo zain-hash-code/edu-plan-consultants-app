@@ -1,7 +1,10 @@
 'use client'
 
+import { useRef } from 'react'
 import Link from 'next/link'
+import { toast } from 'sonner'
 import { useSettings } from '@/features/settings/hooks'
+import { submitEnquiry } from '@/features/home/services'
 
 /* eslint-disable @next/next/no-img-element */
 
@@ -24,6 +27,25 @@ const slug = (s: string) => s.replace(/\s+/g, '-').toLowerCase()
 export function Footer() {
   const year = new Date().getFullYear()
   const { data: settings } = useSettings()
+  const footerFormRef = useRef<HTMLFormElement>(null)
+
+  const onFooterSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    const fd = new FormData(e.currentTarget)
+    const form = e.currentTarget
+    try {
+      await submitEnquiry({
+        name: String(fd.get('name') ?? ''),
+        phone: String(fd.get('tnumber') ?? ''),
+        email: String(fd.get('email') ?? ''),
+        course: String(fd.get('course') ?? ''),
+      })
+      form.reset()
+      toast.success('Enquiry submitted! We will contact you shortly.')
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : 'Something went wrong. Please try again.')
+    }
+  }
 
   // Live values from /settings with fallback constants for SSR + first paint.
   const CONTACT_1 = settings?.contact.primary_phone ?? FALLBACK.CONTACT_1
@@ -63,7 +85,7 @@ export function Footer() {
         <div className="container">
           <h3 className="form-title">Or fill in the form</h3>
           <div role="form" className="wpcf7" lang="ru-RU" dir="ltr">
-            <form className="wpcf7-form init" onSubmit={(e) => e.preventDefault()}>
+            <form ref={footerFormRef} className="wpcf7-form init" onSubmit={onFooterSubmit}>
               <input type="hidden" name="type" value="footer" />
               <span className="wpcf7-form-control-wrap" data-name="your-name">
                 <input type="text" name="name" defaultValue="" className="wpcf7-form-control wpcf7-text footer-form__input" placeholder="Full Name" />

@@ -1,7 +1,9 @@
 'use client'
 
 import { useState } from 'react'
+import { toast } from 'sonner'
 import { useFeedback } from '../../hooks'
+import { submitFeedback } from '../../services'
 
 /* eslint-disable @next/next/no-img-element */
 
@@ -103,7 +105,25 @@ export function FeedbackSection() {
 
         <div className="form-wraps">
           <div role="form" className="wpcf7" lang="ru-RU" dir="ltr">
-            <form className="wpcf7-form init" onSubmit={(e) => e.preventDefault()}>
+            <form
+              className="wpcf7-form init"
+              onSubmit={async (e) => {
+                e.preventDefault()
+                const fd = new FormData(e.currentTarget)
+                const form = e.currentTarget
+                try {
+                  await submitFeedback({
+                    name: String(fd.get('name') ?? ''),
+                    email: String(fd.get('email') ?? ''),
+                    message: String(fd.get('message') ?? ''),
+                  })
+                  form.reset()
+                  toast.success('Thank you for your feedback!')
+                } catch (err) {
+                  toast.error(err instanceof Error ? err.message : 'Something went wrong. Please try again.')
+                }
+              }}
+            >
               <div className="form_feedback">
                 <br />
                 <h3 className="admission-form__header form__header3 form-spacing"> LEAVE YOUR FEEDBACK </h3>

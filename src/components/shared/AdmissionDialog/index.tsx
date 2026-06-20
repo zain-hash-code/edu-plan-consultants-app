@@ -1,13 +1,41 @@
 'use client'
 
+import { useState } from 'react'
+import { toast } from 'sonner'
+import { submitEnquiry } from '@/features/home/services'
+
 /* eslint-disable @next/next/no-img-element */
 
 /** 1:1 port of the <dialog id="admissionopen"> from header.blade.php */
 
 export function AdmissionDialog() {
+  const [submitting, setSubmitting] = useState(false)
+
   const close = () => {
     const d = document.getElementById('admissionopen') as HTMLDialogElement | null
     d?.close()
+  }
+
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    const fd = new FormData(e.currentTarget)
+    setSubmitting(true)
+    try {
+      await submitEnquiry({
+        name: String(fd.get('f_name') ?? ''),
+        phone: String(fd.get('contactno') ?? ''),
+        email: String(fd.get('email') ?? ''),
+        course: 'General Enquiry',
+        message: String(fd.get('address') ?? ''),
+      })
+      ;(e.target as HTMLFormElement).reset()
+      close()
+      toast.success('Your Admission Request has been received. We will contact you shortly.')
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : 'Something went wrong. Please try again.')
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   return (
@@ -20,12 +48,7 @@ export function AdmissionDialog() {
           id="applyonlineformsubmit"
           encType="multipart/form-data"
           className="onlineformsubmit wpcf7-form init"
-          onSubmit={(e) => {
-            e.preventDefault()
-            ;(e.target as HTMLFormElement).reset()
-            close()
-            alert('Your Admission Request has been Received Successfully.')
-          }}
+          onSubmit={onSubmit}
         >
           <input type="hidden" name="type" value="applyonline" />
           <div>
@@ -91,10 +114,11 @@ export function AdmissionDialog() {
                   &nbsp;
                   <button
                     type="submit"
+                    disabled={submitting}
                     className="btn btn-sm btn-submit"
-                    style={{ border: 'unset', color: 'white', backgroundColor: '#0031C4' }}
+                    style={{ border: 'unset', color: 'white', backgroundColor: '#0031C4', opacity: submitting ? 0.6 : 1 }}
                   >
-                    <span> Submit</span>
+                    <span>{submitting ? 'Submitting…' : 'Submit'}</span>
                   </button>
                 </div>
               </div>
