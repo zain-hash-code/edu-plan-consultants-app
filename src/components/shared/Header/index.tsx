@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useSettings } from '@/features/settings/hooks'
 import { NeetUgMenu } from './NeetUgMenu'
 import { MobileNav } from './MobileNav'
+import { STUDY_IN_INDIA, MBBS_INDIA } from '@/config/menus'
 
 /* eslint-disable @next/next/no-img-element */
 
@@ -261,10 +262,22 @@ export function Header() {
                       </div>
                     </li>
 
-                    <li className="header__item"><a href="#" className="header__link speech-text">STUDY IN INDIA</a></li>
-
                     {/* NEET UG — dynamic mega-panel (Year → State/Region → Category) from API */}
                     <NeetUgMenu />
+
+                    {/* MBBS India — static dropdown (doc §1.4), placed between NEET UG and MBBS Abroad */}
+                    <li className="header__item">
+                      <Link href="/mbbs/india" rel="canonical" className="header__link speech-text">MBBS INDIA</Link>
+                      <div className="hover-items">
+                        <ul className="hover-items__list">
+                          {MBBS_INDIA.map((m) => (
+                            <li key={m.href} className="subitem">
+                              <a className="subitem-link speech-text" rel="canonical" href={m.href}>{m.label}</a>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </li>
 
                     <li className="header__item">
                       <Link href="/mbbs/abroad" rel="canonical" className="header__link speech-text">MBBS ABROAD</Link>
@@ -276,6 +289,20 @@ export function Header() {
                             </li>
                           ))}
                           <li className="subitem"><Link className="subitem-link speech-text" href="/mbbs/abroad" rel="canonical">View All Countries</Link></li>
+                        </ul>
+                      </div>
+                    </li>
+
+                    {/* Study in India — static dropdown (doc §1.3), placed after MBBS Abroad */}
+                    <li className="header__item">
+                      <Link href="/study-in-india" rel="canonical" className="header__link speech-text">STUDY IN INDIA</Link>
+                      <div className="hover-items">
+                        <ul className="hover-items__list">
+                          {STUDY_IN_INDIA.map((m) => (
+                            <li key={m.href} className="subitem">
+                              <a className="subitem-link speech-text" rel="canonical" href={m.href}>{m.label}</a>
+                            </li>
+                          ))}
                         </ul>
                       </div>
                     </li>

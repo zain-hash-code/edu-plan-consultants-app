@@ -9,6 +9,7 @@ import {
 } from '@/features/neetug/hooks'
 import { statesForYear, categoriesForState } from '@/features/neetug/api'
 import type { NeetUgState, NeetUgCategoryPage } from '@/features/neetug/types'
+import { STUDY_IN_INDIA, MBBS_INDIA } from '@/config/menus'
 
 /* eslint-disable @next/next/no-img-element */
 
@@ -102,19 +103,25 @@ export function MobileNav({
               ))}
             </MGroup>
 
-            <li>
-              <a className="mnav-link" href="#" onClick={onClose}>
-                STUDY IN INDIA
-              </a>
-            </li>
-
             <NeetUgAccordion onClose={onClose} />
+
+            <MGroup label="MBBS INDIA">
+              {MBBS_INDIA.map((m) => (
+                <MItem key={m.href} label={m.label} href={m.href} onClose={onClose} />
+              ))}
+            </MGroup>
 
             <MGroup label="MBBS ABROAD">
               {countries.map((c) => (
                 <MItem key={c.id} label={c.name} href={`/${slug(c.name)}`} onClose={onClose} />
               ))}
               <MItem label="View All Countries" href="/mbbs/abroad" onClose={onClose} />
+            </MGroup>
+
+            <MGroup label="STUDY IN INDIA">
+              {STUDY_IN_INDIA.map((m) => (
+                <MItem key={m.href} label={m.label} href={m.href} onClose={onClose} />
+              ))}
             </MGroup>
 
             <MGroup label="MEDIA">
