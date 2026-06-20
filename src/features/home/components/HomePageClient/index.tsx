@@ -1,5 +1,6 @@
 'use client'
 /* eslint-disable @next/next/no-img-element */
+import { toast } from 'sonner'
 import { Header } from '@/components/shared/Header'
 import { HeroSlider } from '@/features/home/components/HeroSlider'
 import { MbbsIndiaSection } from '@/features/home/components/MbbsIndiaSection'
@@ -13,8 +14,28 @@ import { InstituteMarquee } from '@/features/home/components/InstituteMarquee'
 import { Footer } from '@/components/shared/Footer'
 import { AdmissionDialog } from '@/components/shared/AdmissionDialog'
 import { WhatsAppChat } from '@/components/shared/WhatsAppChat'
+import { submitEnquiry } from '@/features/home/services'
 
 const slug = (s: string) => s.replace(/\s+/g, '-').toLowerCase()
+
+async function handleInlineForm(e: React.FormEvent<HTMLFormElement>) {
+  e.preventDefault()
+  const fd = new FormData(e.currentTarget)
+  const form = e.currentTarget
+  try {
+    await submitEnquiry({
+      name: String(fd.get('name') ?? ''),
+      email: String(fd.get('email') ?? ''),
+      phone: String(fd.get('tnumber') ?? ''),
+      course: String(fd.get('course') ?? ''),
+      type: String(fd.get('type') ?? ''),
+    })
+    form.reset()
+    toast.success('Enquiry submitted! We will contact you shortly.')
+  } catch (err) {
+    toast.error(err instanceof Error ? err.message : 'Something went wrong. Please try again.')
+  }
+}
 
 export function HomePageClient() {
   const year = new Date().getFullYear()
@@ -38,7 +59,7 @@ export function HomePageClient() {
       <section className="universities">
         <div className="form_container_university">
           <div role="form" className="wpcf7" lang="ru-RU" dir="ltr">
-            <form className="wpcf7-form init">
+            <form className="wpcf7-form init" onSubmit={handleInlineForm}>
               <div className="form__header2 form__header3 test">
                 <br />
                 <h3 className="admission-form__header form__header3 form-spacing">COMPLETE THE FORM</h3>
@@ -129,7 +150,7 @@ export function HomePageClient() {
               </div>
 
               <div role="form" className="wpcf7" lang="ru-RU" dir="ltr">
-                <form className="wpcf7-form init">
+                <form className="wpcf7-form init" onSubmit={handleInlineForm}>
                   <div className="form__header2 form__header3 test">
                     <br />
                     <h3 className="admission-form__header form__header3 form-spacing">COMPLETE THE FORM</h3>

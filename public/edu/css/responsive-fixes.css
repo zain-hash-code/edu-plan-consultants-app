@@ -317,7 +317,39 @@
 }
 
 /* ----------------------------------------------------------------------------
- * 4. Generic safety net: stop common wide elements from forcing horizontal
+ * 4. New homepage slider sections (Phases 3–5): MBBS India + Exam Slider.
+ *
+ *    Both sliders reuse `.universities__slider` + `.slider-item` with a fixed
+ *    CARD_W constant (280px / 300px). On mobile the card is almost viewport-
+ *    width — that's intentional — but we need to ensure:
+ *    (a) the outer `.uni__contents` does not overflow horizontally,
+ *    (b) state quick-links in MBBS India wrap gracefully,
+ *    (c) slider nav buttons stay reachable at narrow widths.
+ * -------------------------------------------------------------------------- */
+@media screen and (max-width: 767.99px) {
+  /* Prevent slider track from bleeding past viewport edge */
+  .uni__contents {
+    overflow-x: hidden;
+  }
+
+  /* State quick-links row: wrap into 2 columns on narrow phones */
+  .universities-navigations {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 0.4rem !important;
+    justify-content: flex-start;
+  }
+  .universities-navigations .btn--university,
+  .universities-navigations .btn-universities-nav {
+    flex: 0 1 auto;
+    font-size: 0.78rem !important;
+    padding: 0.35rem 0.6rem !important;
+    white-space: nowrap;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+ * 5. Generic safety net: stop common wide elements from forcing horizontal
  *    scroll on phones. (overflow-x is already hidden on body, this prevents
  *    layout being pushed.)
  * -------------------------------------------------------------------------- */
