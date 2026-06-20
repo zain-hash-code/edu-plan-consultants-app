@@ -10,7 +10,6 @@ import { GallerySection } from '@/features/home/components/GallerySection'
 import { CoursesSection } from '@/features/home/components/CoursesSection'
 import { FeedbackSection } from '@/features/home/components/FeedbackSection'
 import { VisaScroll } from '@/features/home/components/VisaScroll'
-import { InstituteMarquee } from '@/features/home/components/InstituteMarquee'
 import { Footer } from '@/components/shared/Footer'
 import { AdmissionDialog } from '@/components/shared/AdmissionDialog'
 import { WhatsAppChat } from '@/components/shared/WhatsAppChat'
@@ -45,25 +44,14 @@ export function HomePageClient() {
     <>
       <Header />
 
+      {/* §1 Hero */}
       <HeroSlider />
 
-      {/* §1 Most Famous Institutes marquee */}
-      <InstituteMarquee />
-
-      {/* §2 MBBS in India — dynamic from API */}
-      <MbbsIndiaSection />
-
-      {/* §3 Scholarship & Examinations */}
-      <ExamSlider />
-
-      {/* §4 Courses */}
-      <CoursesSection />
-
+      {/* §2 THE MOST FAMOUS INSTITUTES */}
       <style>{`
         .responsive-margin{margin-top:0;margin-top:-140px;}
         @media (max-width:768px){.responsive-margin{margin-top:-10px;}}
       `}</style>
-
       <section className="universities">
         <div className="form_container_university">
           <div role="form" className="wpcf7" lang="ru-RU" dir="ltr">
@@ -107,7 +95,16 @@ export function HomePageClient() {
         </div>
       </section>
 
-      {/* Admission section */}
+      {/* §3 MBBS IN INDIA */}
+      <MbbsIndiaSection />
+
+      {/* §4 SCHOLARSHIP & EXAMINATIONS */}
+      <ExamSlider />
+
+      {/* §5 COURSES AVAILABLE */}
+      <CoursesSection />
+
+      {/* §6 ONLINE ADMISSION PROCESS */}
       <section className="admission">
         <div className="diamond-decorate diamond-decorate--blue">
           <div className="diamond-decorate-transparent" />
@@ -188,7 +185,7 @@ export function HomePageClient() {
         <img src="/vendor/themes/edu/img/icons/arrow-decorate_admission.svg" alt="Edu Plan Consultants" loading="lazy" className="arrow-decorate" />
       </section>
 
-      {/* Admission Banner */}
+      {/* Admissions open banner */}
       <section className="academic-header" style={{ display: 'block', marginBottom: '2rem' }}>
         <div>
           <div className="academic-header__content">
@@ -215,7 +212,7 @@ export function HomePageClient() {
         </div>
       </section>
 
-      {/* Benefits Section */}
+      {/* Benefits */}
       <section className="benefits">
         <img src="/vendor/themes/edu/img/icons/arrow-decorate.svg" alt="Edu Plan Consultants" loading="lazy" className="arrow-decorate" />
         <img src="/vendor/themes/edu/img/icons/dots-decorate-blue.svg" alt="Edu Plan Consultants" loading="lazy" className="dots-decorate" />
