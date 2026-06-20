@@ -56,7 +56,7 @@ export function InstituteMarquee() {
     <section style={{ padding: '2rem 0 2.5rem', overflow: 'hidden' }}>
       <style>{`
         .inst-marquee{display:flex;overflow:hidden;gap:32px;}
-        .inst-marquee_group{display:flex;gap:32px;min-width:max-content;animation:instscroll 30s linear infinite;}
+        .inst-marquee_group{display:flex;gap:32px;min-width:max-content;animation:instscroll 80s linear infinite;}
         .inst-marquee:hover .inst-marquee_group{animation-play-state:paused;}
         @keyframes instscroll{from{transform:translateX(0);}to{transform:translateX(-100%);}}
         .inst-logo-card{flex-shrink:0;display:flex;align-items:center;justify-content:center;width:160px;height:90px;padding:12px;border:1px solid #e5e7eb;border-radius:10px;background:#fff;box-shadow:0 2px 8px rgba(0,0,16,.06);}
