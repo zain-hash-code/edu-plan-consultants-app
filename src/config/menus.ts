@@ -55,3 +55,23 @@ export const MBBS_INDIA_TOP_STATES: MenuLink[] = [
   { label: 'MBBS in Karnataka', href: '/mbbs-in-karnataka' },
   { label: 'MBBS in Tamil Nadu', href: '/mbbs-in-tamil-nadu' },
 ]
+
+export interface MbbsIndiaCollege {
+  id: number
+  name: string
+  state: string
+  type: 'Government' | 'Private'
+  href: string
+}
+
+/** Static institute cards for the homepage MBBS India slider (doc §3.1). */
+export const MBBS_INDIA_COLLEGES: MbbsIndiaCollege[] = [
+  { id: 1, name: 'AIIMS New Delhi', state: 'Delhi', type: 'Government', href: '/government-medical-colleges' },
+  { id: 2, name: 'JIPMER Puducherry', state: 'Puducherry', type: 'Government', href: '/government-medical-colleges' },
+  { id: 3, name: 'Maulana Azad Medical College', state: 'Delhi', type: 'Government', href: '/government-medical-colleges' },
+  { id: 4, name: 'Kasturba Medical College', state: 'Karnataka', type: 'Private', href: '/mbbs-in-karnataka' },
+  { id: 5, name: 'Christian Medical College', state: 'Tamil Nadu', type: 'Private', href: '/mbbs-in-tamil-nadu' },
+  { id: 6, name: 'B.J. Medical College', state: 'Maharashtra', type: 'Government', href: '/mbbs-in-maharashtra' },
+  { id: 7, name: 'Govt. Medical College Thiruvananthapuram', state: 'Kerala', type: 'Government', href: '/mbbs-in-kerala' },
+  { id: 8, name: "St. John's Medical College", state: 'Karnataka', type: 'Private', href: '/mbbs-in-karnataka' },
+]

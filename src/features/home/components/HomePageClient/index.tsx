@@ -2,11 +2,14 @@
 /* eslint-disable @next/next/no-img-element */
 import { Header } from '@/components/shared/Header'
 import { HeroSlider } from '@/features/home/components/HeroSlider'
+import { MbbsIndiaSection } from '@/features/home/components/MbbsIndiaSection'
+import { ExamSlider } from '@/features/home/components/ExamSlider'
 import { UniversitySection } from '@/features/home/components/UniversitySection'
 import { GallerySection } from '@/features/home/components/GallerySection'
 import { CoursesSection } from '@/features/home/components/CoursesSection'
 import { FeedbackSection } from '@/features/home/components/FeedbackSection'
 import { VisaScroll } from '@/features/home/components/VisaScroll'
+import { InstituteMarquee } from '@/features/home/components/InstituteMarquee'
 import { Footer } from '@/components/shared/Footer'
 import { AdmissionDialog } from '@/components/shared/AdmissionDialog'
 import { WhatsAppChat } from '@/components/shared/WhatsAppChat'
@@ -22,6 +25,10 @@ export function HomePageClient() {
       <Header />
 
       <HeroSlider />
+
+      {/* MBBS India static slider + Examination dynamic slider (doc §3, §4) */}
+      <MbbsIndiaSection />
+      <ExamSlider />
 
       <style>{`
         .responsive-margin{margin-top:0;margin-top:-140px;}
@@ -252,6 +259,9 @@ export function HomePageClient() {
       <CoursesSection />
       <FeedbackSection />
       <VisaScroll />
+
+      {/* Institute logo marquee (doc §6) */}
+      <InstituteMarquee />
 
       <Footer />
 

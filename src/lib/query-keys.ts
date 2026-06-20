@@ -61,4 +61,16 @@ export const queryKeys = {
     page: (slug: string) => [...queryKeys.cmsPages.all, slug] as const,
     list: () => [...queryKeys.cmsPages.all, 'list'] as const,
   },
+
+  // ── Scholarship Exams ──────────────────────────────────────────────────────
+  exams: {
+    all: ['exams'] as const,
+    list: () => [...queryKeys.exams.all, 'list'] as const,
+  },
+
+  // ── Top Institutes (logo marquee) ──────────────────────────────────────────
+  topUniversities: {
+    all: ['top-universities'] as const,
+    logos: () => [...queryKeys.topUniversities.all, 'logos'] as const,
+  },
 } as const

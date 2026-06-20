@@ -106,6 +106,29 @@ export async function getHomePhotoGallery(): Promise<HomePhoto[]> {
   }))
 }
 
+export interface TopUniversityLogo {
+  id: number
+  title: string
+  logo: string | null
+}
+
+interface ApiTopUniversity {
+  id: number
+  title: string
+  logo?: string | null
+  picture?: string | null
+}
+
+/** GET /universities?top=1 — institute logos for the footer marquee. */
+export async function getTopUniversityLogos(): Promise<TopUniversityLogo[]> {
+  const data = await apiGet<{ items: ApiTopUniversity[] }>('/universities', { top: 1 } as Record<string, unknown>)
+  return (data.items ?? []).map((u) => ({
+    id: u.id,
+    title: u.title,
+    logo: u.logo ? fixApiImageUrl(u.logo) : u.picture ? fixApiImageUrl(u.picture) : null,
+  }))
+}
+
 type FormResponse = { status?: boolean; success?: boolean; message?: string }
 
 async function postForm(action: string, body: Record<string, string | undefined>): Promise<string> {

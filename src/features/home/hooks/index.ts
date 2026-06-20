@@ -6,6 +6,7 @@ import {
   getHomePhotoGallery,
   getFeedback,
   getVisaSuccessStories,
+  getTopUniversityLogos,
 } from '../services'
 
 export function useHomeUniversities() {
@@ -43,5 +44,13 @@ export function useVisaSuccessStories() {
   return useQuery({
     queryKey: [...queryKeys.home.all, 'visa-stories'] as const,
     queryFn: getVisaSuccessStories,
+  })
+}
+
+export function useTopUniversityLogos() {
+  return useQuery({
+    queryKey: queryKeys.topUniversities.logos(),
+    queryFn: getTopUniversityLogos,
+    staleTime: 10 * 60 * 1000,
   })
 }
