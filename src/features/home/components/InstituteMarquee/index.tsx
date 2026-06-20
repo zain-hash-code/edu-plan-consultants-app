@@ -10,7 +10,7 @@ function MarqueeSkeleton() {
     <section style={{ padding: '2rem 0', overflow: 'hidden' }}>
       <div className="container">
         <div className="title-block">
-          <h3 className="title-block__header">OUR PARTNER INSTITUTES</h3>
+          <h3 className="title-block__header">THE MOST FAMOUS INSTITUTES</h3>
           <div className="line"><span className="line-circle" /></div>
         </div>
       </div>
@@ -68,7 +68,7 @@ export function InstituteMarquee() {
       <div className="container">
         <div className="title-block">
           <div className="line"><span className="line-circle" /></div>
-          <h3 className="title-block__header">OUR PARTNER INSTITUTES</h3>
+          <h3 className="title-block__header">THE MOST FAMOUS INSTITUTES</h3>
           <p className="title-block__info">
             We work with leading universities and medical colleges worldwide.
           </p>

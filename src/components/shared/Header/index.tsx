@@ -8,7 +8,8 @@ import { submitEnquiry } from '@/features/home/services'
 import { NeetUgMenu } from './NeetUgMenu'
 import { MobileNav } from './MobileNav'
 import { SearchModal } from '@/components/shared/SearchModal'
-import { STUDY_IN_INDIA, MBBS_INDIA } from '@/config/menus'
+import { useHomeMbbsIndia } from '@/features/mbbs-india/hooks'
+import { STUDY_IN_INDIA } from '@/config/menus'
 
 /* eslint-disable @next/next/no-img-element */
 
@@ -74,6 +75,7 @@ export function Header() {
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
+  const { data: mbbsIndiaData } = useHomeMbbsIndia()
   const { data: settings } = useSettings()
 
   // Pull live values from the API, falling back to the constants above
@@ -290,16 +292,19 @@ export function Header() {
                     {/* NEET UG — dynamic mega-panel (Year → State/Region → Category) from API */}
                     <NeetUgMenu />
 
-                    {/* MBBS India — static dropdown (doc §1.4), placed between NEET UG and MBBS Abroad */}
+                    {/* MBBS India — dynamic dropdown from /home-mbbs-india, between NEET UG and MBBS Abroad */}
                     <li className="header__item">
                       <Link href="/mbbs/india" rel="canonical" className="header__link speech-text">MBBS INDIA</Link>
                       <div className="hover-items">
                         <ul className="hover-items__list">
-                          {MBBS_INDIA.map((m) => (
-                            <li key={m.href} className="subitem">
-                              <a className="subitem-link speech-text" rel="canonical" href={m.href}>{m.label}</a>
+                          <li className="subitem"><Link className="subitem-link speech-text" rel="canonical" href="/government-medical-colleges">Government Medical Colleges</Link></li>
+                          <li className="subitem"><Link className="subitem-link speech-text" rel="canonical" href="/private-medical-colleges">Private Medical Colleges</Link></li>
+                          {(mbbsIndiaData?.states ?? []).map((s) => (
+                            <li key={s.id} className="subitem">
+                              <Link className="subitem-link speech-text" rel="canonical" href={`/mbbs-in-${s.slug}`}>MBBS in {s.state_name}</Link>
                             </li>
                           ))}
+                          <li className="subitem"><Link className="subitem-link speech-text" href="/mbbs/india" rel="canonical">View All States</Link></li>
                         </ul>
                       </div>
                     </li>

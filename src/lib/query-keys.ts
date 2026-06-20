@@ -15,6 +15,12 @@ export const queryKeys = {
     countries: () => [...queryKeys.home.all, 'countries'] as const,
   },
 
+  // ── MBBS India ─────────────────────────────────────────────────────────────
+  mbbsIndia: {
+    all: ['mbbs-india'] as const,
+    home: () => [...queryKeys.mbbsIndia.all, 'home'] as const,
+  },
+
   // ── MBBS Abroad ────────────────────────────────────────────────────────────
   mbbsAbroad: {
     all: ['mbbs-abroad'] as const,

@@ -9,7 +9,8 @@ import {
 } from '@/features/neetug/hooks'
 import { statesForYear, categoriesForState } from '@/features/neetug/api'
 import type { NeetUgState, NeetUgCategoryPage } from '@/features/neetug/types'
-import { STUDY_IN_INDIA, MBBS_INDIA } from '@/config/menus'
+import { useHomeMbbsIndia } from '@/features/mbbs-india/hooks'
+import { STUDY_IN_INDIA } from '@/config/menus'
 
 /* eslint-disable @next/next/no-img-element */
 
@@ -105,11 +106,7 @@ export function MobileNav({
 
             <NeetUgAccordion onClose={onClose} />
 
-            <MGroup label="MBBS INDIA">
-              {MBBS_INDIA.map((m) => (
-                <MItem key={m.href} label={m.label} href={m.href} onClose={onClose} />
-              ))}
-            </MGroup>
+            <MbbsIndiaAccordion onClose={onClose} />
 
             <MGroup label="MBBS ABROAD">
               {countries.map((c) => (
@@ -158,6 +155,22 @@ export function MobileNav({
         </nav>
       </aside>
     </>
+  )
+}
+
+function MbbsIndiaAccordion({ onClose }: { onClose: () => void }) {
+  const { data } = useHomeMbbsIndia()
+  const states = data?.states ?? []
+
+  return (
+    <MGroup label="MBBS INDIA">
+      <MItem label="Government Medical Colleges" href="/government-medical-colleges" onClose={onClose} />
+      <MItem label="Private Medical Colleges" href="/private-medical-colleges" onClose={onClose} />
+      {states.map((s) => (
+        <MItem key={s.id} label={`MBBS in ${s.state_name}`} href={`/mbbs-in-${s.slug}`} onClose={onClose} />
+      ))}
+      <MItem label="View All States" href="/mbbs/india" onClose={onClose} />
+    </MGroup>
   )
 }
 

@@ -2,15 +2,51 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { MBBS_INDIA_COLLEGES, MBBS_INDIA_TOP_STATES } from '@/config/menus'
+import { useHomeMbbsIndia } from '@/features/mbbs-india/hooks'
 
 /* eslint-disable @next/next/no-img-element */
 
 const CARD_W = 280
 
+function InstituteSkeleton() {
+  return (
+    <section className="universities" style={{ paddingTop: '2rem', paddingBottom: '2rem' }}>
+      <div className="container">
+        <div className="title-block">
+          <div className="line"><span className="line-circle" /></div>
+          <h3 className="title-block__header">MBBS IN INDIA</h3>
+        </div>
+      </div>
+      <div className="uni__contents">
+        <div className="slider-wrap universities__slider" style={{ display: 'flex', gap: 20, overflow: 'hidden' }}>
+          {Array.from({ length: 3 }).map((_, i) => (
+            <div key={i} className="slider-item js-slider-item-universities" style={{ minWidth: CARD_W }}>
+              <div style={{ background: '#e0e0e0', height: 160, borderRadius: 6, animation: 'pulse 1.5s ease-in-out infinite' }} />
+              <div style={{ padding: '0.75rem 0' }}>
+                <div style={{ background: '#ddd', height: 16, borderRadius: 4, marginBottom: 8, animation: 'pulse 1.5s ease-in-out infinite' }} />
+                <div style={{ background: '#ddd', height: 12, borderRadius: 4, width: '60%', animation: 'pulse 1.5s ease-in-out infinite' }} />
+              </div>
+            </div>
+          ))}
+        </div>
+        <style>{`@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}`}</style>
+      </div>
+    </section>
+  )
+}
+
 export function MbbsIndiaSection() {
+  const { data, isLoading } = useHomeMbbsIndia()
   const [scrollIdx, setScrollIdx] = useState(0)
-  const total = MBBS_INDIA_COLLEGES.length
+
+  if (isLoading) return <InstituteSkeleton />
+
+  const institutes = data?.featured_institutes ?? []
+  const states = data?.states ?? []
+
+  if (institutes.length === 0) return null
+
+  const total = institutes.length
   const next = () => setScrollIdx((i) => Math.min(i + 1, total - 1))
   const prev = () => setScrollIdx((i) => Math.max(i - 1, 0))
 
@@ -38,9 +74,9 @@ export function MbbsIndiaSection() {
             transition: 'transform 0.3s ease',
           }}
         >
-          {MBBS_INDIA_COLLEGES.map((college) => (
+          {institutes.map((inst) => (
             <div
-              key={college.id}
+              key={inst.id}
               className="slider-item js-slider-item-universities js--universes"
               style={{ minWidth: CARD_W }}
             >
@@ -48,29 +84,39 @@ export function MbbsIndiaSection() {
                 <div
                   className="js-slider-item-universities_container_thumbnail_for_post"
                   style={{
-                    background: college.type === 'Government' ? '#e8f0fe' : '#fef3e2',
+                    background: inst.institute_type === 'Government' ? '#e8f0fe' : '#fef3e2',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                     minHeight: 160,
+                    overflow: 'hidden',
                   }}
                 >
-                  <img
-                    src="/vendor/themes/edu/img/icons/logo.svg"
-                    alt={college.name}
-                    loading="lazy"
-                    style={{ width: 100, opacity: 0.35 }}
-                  />
+                  {inst.logo ? (
+                    <img
+                      src={inst.logo}
+                      alt={inst.name}
+                      loading="lazy"
+                      style={{ width: '100%', height: 160, objectFit: 'cover' }}
+                    />
+                  ) : (
+                    <img
+                      src="/vendor/themes/edu/img/icons/logo.svg"
+                      alt={inst.name}
+                      loading="lazy"
+                      style={{ width: 100, opacity: 0.35 }}
+                    />
+                  )}
                 </div>
               </div>
               <div className="slider-item__content">
-                <div className="slider-item__header"><h4>{college.name}</h4></div>
+                <div className="slider-item__header"><h4>{inst.name}</h4></div>
                 <div className="line line--slide-item" style={{ marginTop: '0.75rem' }}>
                   <span
                     className="line-country"
                     style={{
                       width: '100%',
-                      backgroundColor: college.type === 'Government' ? '#0031C4' : '#e30613',
+                      backgroundColor: inst.institute_type === 'Government' ? '#0031C4' : '#e30613',
                       textAlign: 'center',
                       fontWeight: 'bolder',
                       textTransform: 'uppercase',
@@ -84,16 +130,13 @@ export function MbbsIndiaSection() {
                     }}
                   >
                     <span style={{ marginLeft: '2%', marginRight: '2%' }}>
-                      {college.state} · {college.type}
+                      {inst.state} · {inst.institute_type}
                     </span>
                   </span>
                 </div>
-                <div className="slider-item__info" style={{ marginTop: '1rem', fontSize: '0.85rem', color: '#555' }}>
-                  One of the premier medical colleges in {college.state}.
-                </div>
-                <a href={college.href} rel="canonical" className="btn slider-item__btn">
+                <Link href="/mbbs/india" rel="canonical" className="btn slider-item__btn">
                   View Details →
-                </a>
+                </Link>
               </div>
             </div>
           ))}
@@ -126,28 +169,30 @@ export function MbbsIndiaSection() {
             </div>
           </div>
 
-          {/* State quick-links */}
-          <div className="universities-navigations" style={{ marginTop: '1rem', flexWrap: 'wrap', gap: '0.5rem' }}>
-            {MBBS_INDIA_TOP_STATES.map((s) => (
-              <a
-                key={s.href}
-                href={s.href}
+          {/* State quick-links from API */}
+          {states.length > 0 && (
+            <div className="universities-navigations" style={{ marginTop: '1rem', flexWrap: 'wrap', gap: '0.5rem' }}>
+              {states.map((s) => (
+                <a
+                  key={s.id}
+                  href={`/mbbs-in-${s.slug}`}
+                  rel="canonical"
+                  className="btn--university btn--posive btn-universities-nav"
+                  style={{ textDecoration: 'none', display: 'inline-block' }}
+                >
+                  MBBS in {s.state_name}
+                </a>
+              ))}
+              <Link
+                href="/mbbs/india"
                 rel="canonical"
-                className="btn--university btn--posive btn-universities-nav"
+                className="btn--university btn--university-universities-more btn-universities-nav btn--university-url-button btn--posive btn--slider-link"
                 style={{ textDecoration: 'none', display: 'inline-block' }}
               >
-                {s.label}
-              </a>
-            ))}
-            <Link
-              href="/mbbs/india"
-              rel="canonical"
-              className="btn--university btn--university-universities-more btn-universities-nav btn--university-url-button btn--posive btn--slider-link"
-              style={{ textDecoration: 'none', display: 'inline-block' }}
-            >
-              View All States
-            </Link>
-          </div>
+                View All States
+              </Link>
+            </div>
+          )}
         </div>
       </div>
     </section>

@@ -47,9 +47,17 @@ export function HomePageClient() {
 
       <HeroSlider />
 
-      {/* MBBS India static slider + Examination dynamic slider (doc §3, §4) */}
+      {/* §1 Most Famous Institutes marquee */}
+      <InstituteMarquee />
+
+      {/* §2 MBBS in India — dynamic from API */}
       <MbbsIndiaSection />
+
+      {/* §3 Scholarship & Examinations */}
       <ExamSlider />
+
+      {/* §4 Courses */}
+      <CoursesSection />
 
       <style>{`
         .responsive-margin{margin-top:0;margin-top:-140px;}
@@ -277,12 +285,8 @@ export function HomePageClient() {
       </section>
 
       <GallerySection />
-      <CoursesSection />
       <FeedbackSection />
       <VisaScroll />
-
-      {/* Institute logo marquee (doc §6) */}
-      <InstituteMarquee />
 
       <Footer />
 
