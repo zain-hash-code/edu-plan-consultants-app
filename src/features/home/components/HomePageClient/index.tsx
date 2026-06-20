@@ -96,7 +96,9 @@ export function HomePageClient() {
       </section>
 
       {/* §3 MBBS IN INDIA */}
-      <MbbsIndiaSection />
+      <section className="universities">
+        <MbbsIndiaSection />
+      </section>
 
       {/* §4 SCHOLARSHIP & EXAMINATIONS */}
       <ExamSlider />

@@ -2,11 +2,13 @@ import { type NextRequest, NextResponse } from 'next/server'
 
 const API_HOST = 'https://api.epcsecure.in'
 
-// Some paths (uploads/settings/...) are served directly from the root.
-// Others (uploads/streams/..., uploads/courses/...) live under /storage/app/public/.
-// Try storage path first (most content), fall back to direct.
+// The API host serves uploads from different paths depending on the file type/module:
+//   - Most files (universities, streams, …) → /storage/app/public/{path}
+//   - MBBS India institutes and some others  → /public/{path}
+//   - Fallback                               → /{path}
 const CANDIDATES = [
   (p: string) => `${API_HOST}/storage/app/public/${p}`,
+  (p: string) => `${API_HOST}/public/${p}`,
   (p: string) => `${API_HOST}/${p}`,
 ]
 
