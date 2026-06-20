@@ -215,15 +215,17 @@ export function MbbsIndiaSection() {
           </div>
 
           {/* Filter buttons */}
-          <div className="universities-navigations">
+          <div style={{ display: 'inline-flex', gap: '0.5rem', marginTop: '1rem' }}>
             <button
               className={`btn--university btn--posive btn-universities-nav js-fav-universes${activeFilter === 'featured' ? ' btn--university-active' : ''}`}
+              style={{ width: 'auto', flex: 'none' }}
               onClick={() => resetFilter('featured')}
             >
               Featured
             </button>
             <button
               className={`btn--university btn--posive btn-universities-nav${activeFilter === 'states' ? ' btn--university-active' : ''}`}
+              style={{ width: 'auto', flex: 'none' }}
               onClick={() => resetFilter('states')}
             >
               States
