@@ -7,6 +7,7 @@ import { useSettings } from '@/features/settings/hooks'
 import { submitEnquiry } from '@/features/home/services'
 import { NeetUgMenu } from './NeetUgMenu'
 import { MobileNav } from './MobileNav'
+import { SearchModal } from '@/components/shared/SearchModal'
 import { STUDY_IN_INDIA, MBBS_INDIA } from '@/config/menus'
 
 /* eslint-disable @next/next/no-img-element */
@@ -71,6 +72,8 @@ const FALLBACK = {
 export function Header() {
   const [isSticky, setIsSticky] = useState(false)
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
+  const [searchOpen, setSearchOpen] = useState(false)
+  const [searchQuery, setSearchQuery] = useState('')
   const { data: settings } = useSettings()
 
   // Pull live values from the API, falling back to the constants above
@@ -385,9 +388,29 @@ export function Header() {
             </nav>
 
             <div className="connection-info__item connection-info__item--tablet connection-info--tablet connection-info--tablet-main">
-              <form className="search" action="/" method="get" onSubmit={(e) => e.preventDefault()}>
-                <input type="text" name="s" placeholder="search..." className="search__input" />
-                <button className="search__btn" type="submit">
+              <form
+                className="search"
+                onSubmit={(e) => {
+                  e.preventDefault()
+                  const val = (e.currentTarget.elements.namedItem('s') as HTMLInputElement)?.value ?? ''
+                  setSearchQuery(val)
+                  setSearchOpen(true)
+                }}
+              >
+                <input
+                  type="text"
+                  name="s"
+                  placeholder="search..."
+                  className="search__input"
+                  onFocus={() => setSearchOpen(true)}
+                  readOnly
+                />
+                <button
+                  className="search__btn"
+                  type="button"
+                  aria-label="Open search"
+                  onClick={() => { setSearchQuery(''); setSearchOpen(true) }}
+                >
                   <img src="/vendor/themes/edu/img/icons/icon_search.svg" loading="lazy" alt="search" />
                 </button>
               </form>
@@ -462,6 +485,12 @@ export function Header() {
         pages={PAGES}
         logo={HEADER_LOGO}
         onApply={openDialog}
+      />
+
+      <SearchModal
+        open={searchOpen}
+        initialQuery={searchQuery}
+        onClose={() => { setSearchOpen(false); setSearchQuery('') }}
       />
     </>
   )

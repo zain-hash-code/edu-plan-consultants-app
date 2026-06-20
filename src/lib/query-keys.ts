@@ -73,4 +73,10 @@ export const queryKeys = {
     all: ['top-universities'] as const,
     logos: () => [...queryKeys.topUniversities.all, 'logos'] as const,
   },
+
+  // ── Global Search ──────────────────────────────────────────────────────────
+  search: {
+    all: ['search'] as const,
+    results: (q: string) => [...queryKeys.search.all, q] as const,
+  },
 } as const
