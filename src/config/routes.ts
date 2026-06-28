@@ -8,9 +8,9 @@ export const ROUTES = {
   // MBBS Abroad
   mbbsAbroad: '/mbbs/abroad',
   mbbsIndia: '/mbbs/india',
-  country: (slug: string) => `/MBBS-In-${slug}`,
+  country: (slug: string) => `/${slug.toLowerCase()}`,
   university: (countrySlug: string, universitySlug: string) =>
-    `/MBBS-In-${countrySlug}/${universitySlug}`,
+    `/mbbs-in-${countrySlug.toLowerCase()}/${universitySlug}`,
   feeDetail: (id: string | number) => `/fee-detail/${id}`,
 
   // Courses
@@ -19,8 +19,8 @@ export const ROUTES = {
   course: (streamName: string, title: string) => `/stream/${streamName}/${title}`,
 
   // Student Corner
-  studentCorner: (slug: string) => `/student-corner/${slug}`,
-  studentPost: (category: string, slug: string) => `/student-corner/${category}/${slug}`,
+  studentCorner: (slug: string) => `/${slug}`,
+  studentPost: (category: string, slug: string) => `/${category}/${slug}`,
 
   // Gallery
   photoGallery: '/photo/gallery',

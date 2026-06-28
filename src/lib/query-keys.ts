@@ -72,6 +72,7 @@ export const queryKeys = {
   exams: {
     all: ['exams'] as const,
     list: () => [...queryKeys.exams.all, 'list'] as const,
+    homeList: () => [...queryKeys.exams.all, 'home-list'] as const,
   },
 
   // ── Top Institutes (logo marquee) ──────────────────────────────────────────

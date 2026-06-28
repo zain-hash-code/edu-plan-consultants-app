@@ -1,20 +1,11 @@
 import type { Metadata } from 'next'
-import { PAGE_ENDPOINTS, cmsMetadata, safeGetCmsPageServer } from '@/features/pages/api'
-import { CmsListingPage } from '@/features/pages/components/CmsListingPage'
+import { BlogCategoryList } from '@/features/studentcorner/components/BlogCategoryList'
 
-const ENDPOINT = PAGE_ENDPOINTS.studyMaterial
-const FALLBACK: Metadata = { title: 'Study Material - Edu Plan Consultants' }
+export const metadata: Metadata = {
+  title: 'Study Material - Edu Plan Consultants',
+  description: 'Get free study material including notes, sample papers, question banks and mind maps.',
+}
 
-export const generateMetadata = (): Promise<Metadata> => cmsMetadata(ENDPOINT, FALLBACK)
-
-export default async function StudyMaterialPage() {
-  const page = await safeGetCmsPageServer(ENDPOINT)
-  return (
-    <>
-      {page?.schema && (
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(page.schema) }} />
-      )}
-      <CmsListingPage endpoint={ENDPOINT} title="Study Material" />
-    </>
-  )
+export default function StudyMaterialPage() {
+  return <BlogCategoryList category="study-material" title="Study Material" pageBg="/images/innerbanner2.jpg" />
 }

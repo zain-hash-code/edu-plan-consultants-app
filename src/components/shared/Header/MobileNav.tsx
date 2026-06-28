@@ -134,12 +134,12 @@ export function MobileNav({
             </li>
 
             <MGroup label="STUDENT CORNER">
-              <MItem label="Scholarships" href="/student-corner/Scholarships" onClose={onClose} />
-              <MItem label="Study Material" href="/student-corner/Study-Material" onClose={onClose} />
-              <MItem label="Jobs" href="/student-corner/Jobs" onClose={onClose} />
-              <MItem label="Results" href="/student-corner/Result" onClose={onClose} />
-              <MItem label="Notifications" href="/student-corner/Notifications" onClose={onClose} />
-              <MItem label="Edu News" href="/student-corner/Edu-News" onClose={onClose} />
+              <MItem label="Scholarships" href="/scholarships" onClose={onClose} />
+              <MItem label="Study Material" href="/study-material" onClose={onClose} />
+              <MItem label="Jobs" href="/jobs" onClose={onClose} />
+              <MItem label="Results" href="/result" onClose={onClose} />
+              <MItem label="Notifications" href="/notifications" onClose={onClose} />
+              <MItem label="Edu News" href="/edu-news" onClose={onClose} />
             </MGroup>
           </ul>
 

@@ -142,7 +142,7 @@ export function UniversitySection() {
                       {u.description}..
                     </div>
                     <a
-                      href={`/MBBS-In-${u.country.replace('MBBS In ', '')}/${u.title.replace(/\s+/g, '-')}`}
+                      href={`/mbbs-in-${u.country.replace('MBBS In ', '').toLowerCase()}/${u.title.replace(/\s+/g, '-')}`}
                       rel="canonical"
                       className="btn slider-item__btn"
                     >

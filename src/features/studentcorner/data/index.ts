@@ -16,12 +16,12 @@ export interface StudentPost {
 }
 
 export const STUDENT_CATEGORIES: Record<string, { label: string; bg: string; endpoint: string }> = {
-  Scholarships:     { label: 'Scholarships',   bg: '/images/innerbanner1.jpg',  endpoint: 'page-scholarships'   },
-  'Study-Material': { label: 'Study Material', bg: '/images/innerbanner2.jpg',  endpoint: 'page-study-material' },
-  Jobs:             { label: 'Jobs',           bg: '/images/innerbanner3.jpg',  endpoint: 'page-jobs'           },
-  Result:           { label: 'Results',        bg: '/images/innerbanner4.jpg',  endpoint: 'page-result'         },
-  Notifications:    { label: 'Notifications',  bg: '/images/innerbanner5.jpg',  endpoint: 'page-notifications'  },
-  'Edu-News':       { label: 'Edu News',       bg: '/images/innerbanner10.jpg', endpoint: 'page-edu-news'       },
+  scholarships:     { label: 'Scholarships',   bg: '/images/innerbanner1.jpg',  endpoint: 'page-scholarships'   },
+  'study-material': { label: 'Study Material', bg: '/images/innerbanner2.jpg',  endpoint: 'page-study-material' },
+  jobs:             { label: 'Jobs',           bg: '/images/innerbanner3.jpg',  endpoint: 'page-jobs'           },
+  result:           { label: 'Results',        bg: '/images/innerbanner4.jpg',  endpoint: 'page-result'         },
+  notifications:    { label: 'Notifications',  bg: '/images/innerbanner5.jpg',  endpoint: 'page-notifications'  },
+  'edu-news':       { label: 'Edu News',       bg: '/images/innerbanner10.jpg', endpoint: 'page-edu-news'       },
 }
 
 const POSTS: StudentPost[] = [

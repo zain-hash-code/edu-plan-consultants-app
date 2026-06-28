@@ -1,20 +1,11 @@
 import type { Metadata } from 'next'
-import { PAGE_ENDPOINTS, cmsMetadata, safeGetCmsPageServer } from '@/features/pages/api'
-import { CmsListingPage } from '@/features/pages/components/CmsListingPage'
+import { ScholarshipsList } from '@/features/studentcorner/components/ScholarshipsList'
 
-const ENDPOINT = PAGE_ENDPOINTS.scholarships
-const FALLBACK: Metadata = { title: 'Scholarships - Edu Plan Consultants' }
+export const metadata: Metadata = {
+  title: 'Scholarships - Edu Plan Consultants',
+  description: 'Explore the latest scholarship opportunities for students.',
+}
 
-export const generateMetadata = (): Promise<Metadata> => cmsMetadata(ENDPOINT, FALLBACK)
-
-export default async function ScholarshipsPage() {
-  const page = await safeGetCmsPageServer(ENDPOINT)
-  return (
-    <>
-      {page?.schema && (
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(page.schema) }} />
-      )}
-      <CmsListingPage endpoint={ENDPOINT} title="Scholarships" />
-    </>
-  )
+export default function ScholarshipsPage() {
+  return <ScholarshipsList />
 }

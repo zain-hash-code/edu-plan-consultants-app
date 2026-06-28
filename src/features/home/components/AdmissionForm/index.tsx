@@ -1,42 +1,43 @@
 'use client'
 
-import { useForm } from 'react-hook-form'
-import { zodResolver } from '@hookform/resolvers/zod'
-import { z } from 'zod'
+import { useRef, useState, useEffect } from 'react'
 import { toast } from 'sonner'
 import Image from 'next/image'
-import { submitEnquiry } from '../../services'
+import { useEnquiryOtp } from '@/hooks/useEnquiryOtp'
+import { CountryCodeSelect } from '@/components/shared/CountryCodeSelect'
 
-const schema = z.object({
-  name: z.string().min(2, 'Name is required'),
-  email: z.string().email('Valid email required'),
-  phone: z.string().min(10, 'Phone required').max(14),
-  course: z.string().min(2, 'Course is required'),
-})
-
-type FormValues = z.infer<typeof schema>
-
-/**
- * Online Admission Process section with 4-step flow and enquiry form.
- * Matches the .admission section on the Laravel homepage exactly.
- */
 export function AdmissionSection() {
-  const {
-    register,
-    handleSubmit,
-    reset,
-    formState: { errors, isSubmitting },
-  } = useForm<FormValues>({ resolver: zodResolver(schema) })
+  const { phase, loading, error, countdown, sendOtp, verify, resend, reset } = useEnquiryOtp()
+  const [dialCode, setDialCode] = useState('+91')
+  const [otp, setOtp] = useState('')
+  const otpRef = useRef<HTMLInputElement>(null)
 
-  async function onSubmit(values: FormValues) {
-    try {
-      // TODO: Replace with → await submitEnquiry({ ...values, type: 'admission-process' }) from services/
-      await submitEnquiry({ ...values, type: 'admission-process' })
-      toast.success('Enquiry submitted! We will contact you shortly.')
-      reset()
-    } catch {
-      toast.error('Something went wrong. Please try again.')
-    }
+  useEffect(() => {
+    if (phase === 'otp') otpRef.current?.focus()
+  }, [phase])
+
+  useEffect(() => {
+    if (phase !== 'done') return
+    toast.success('Enquiry submitted! We will contact you shortly.')
+    const t = setTimeout(reset, 3000)
+    return () => clearTimeout(t)
+  }, [phase, reset])
+
+  const onFormSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    const fd = new FormData(e.currentTarget)
+    await sendOtp({
+      name: String(fd.get('name') ?? '').trim(),
+      countryCode: dialCode,
+      whatsappNo: String(fd.get('phone') ?? '').replace(/\D/g, ''),
+      email: String(fd.get('email') ?? '').trim(),
+      program: String(fd.get('program') ?? '').trim() || 'General Enquiry',
+    })
+  }
+
+  const onOtpSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    await verify(otp.trim())
   }
 
   return (
@@ -67,30 +68,10 @@ export function AdmissionSection() {
             </div>
 
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-              <Step
-                icon="/icons/step-1.svg"
-                title="Choose the Course"
-                text="Consult with us to define the perfect university just for you."
-                number="01"
-              />
-              <Step
-                icon="/icons/step-2.svg"
-                title="Apply Online"
-                text="Start your application online to get the Invitation Letter."
-                number="02"
-              />
-              <Step
-                icon="/icons/step-3.svg"
-                title="Obtain a VISA"
-                text="Let us take care of your documents and VISA process."
-                number="03"
-              />
-              <Step
-                icon="/icons/step-4.svg"
-                title="Arrive to Study"
-                text="Meet our representative at the airport and start your classes!"
-                number="04"
-              />
+              <Step icon="/icons/step-1.svg" title="Choose the Course" text="Consult with us to define the perfect university just for you." number="01" />
+              <Step icon="/icons/step-2.svg" title="Apply Online" text="Start your application online to get the Invitation Letter." number="02" />
+              <Step icon="/icons/step-3.svg" title="Obtain a VISA" text="Let us take care of your documents and VISA process." number="03" />
+              <Step icon="/icons/step-4.svg" title="Arrive to Study" text="Meet our representative at the airport and start your classes!" number="04" />
             </div>
           </div>
 
@@ -103,52 +84,74 @@ export function AdmissionSection() {
               <p className="mb-4 text-center text-xs leading-tight text-white/80">
                 Fill in the online application form to apply right now!
               </p>
-              <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-3">
-                <div>
-                  <input
-                    {...register('name')}
-                    type="text"
-                    placeholder="Full name"
-                    className="admission-input"
-                  />
-                  {errors.name && <p className="text-xs text-yellow-300">{errors.name.message}</p>}
+
+              {phase === 'done' ? (
+                <div className="py-6 text-center">
+                  <p className="text-base font-semibold text-white">✓ Submitted!</p>
+                  <p className="mt-2 text-xs text-white/80">We&apos;ll be in touch shortly.</p>
                 </div>
-                <div>
-                  <input
-                    {...register('course')}
-                    type="text"
-                    placeholder="Type Course"
-                    className="admission-input"
-                  />
-                  {errors.course && <p className="text-xs text-yellow-300">{errors.course.message}</p>}
-                </div>
-                <div>
-                  <input
-                    {...register('email')}
-                    type="email"
-                    placeholder="Type Email"
-                    className="admission-input"
-                  />
-                  {errors.email && <p className="text-xs text-yellow-300">{errors.email.message}</p>}
-                </div>
-                <div>
-                  <input
-                    {...register('phone')}
-                    type="text"
-                    placeholder="Type Phone Number"
-                    className="admission-input"
-                    maxLength={14}
-                  />
-                  {errors.phone && <p className="text-xs text-yellow-300">{errors.phone.message}</p>}
-                </div>
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="w-full min-h-[44px] rounded-md bg-brand-red py-3 font-semibold text-white hover:bg-brand-red-dark disabled:opacity-60"
-                >
-                  {isSubmitting ? 'Sending…' : 'Send'}
-                </button>
-              </form>
+              ) : phase === 'otp' ? (
+                /* ── OTP step — same card styling ── */
+                <form onSubmit={onOtpSubmit} className="space-y-3">
+                  <p className="text-xs text-white/80">OTP sent to your WhatsApp. Enter it below to confirm.</p>
+                  <div>
+                    <input
+                      ref={otpRef}
+                      type="text"
+                      inputMode="numeric"
+                      value={otp}
+                      onChange={(e) => setOtp(e.target.value.replace(/\D/g, '').slice(0, 8))}
+                      required
+                      maxLength={8}
+                      placeholder="Enter OTP"
+                      className="admission-input"
+                    />
+                  </div>
+                  {error && <p className="text-xs text-yellow-300">{error}</p>}
+                  <button
+                    type="submit"
+                    disabled={loading || otp.length < 4}
+                    className="w-full min-h-[44px] rounded-md bg-brand-red py-3 font-semibold text-white hover:bg-brand-red-dark disabled:opacity-60"
+                  >
+                    {loading ? 'Verifying…' : 'Verify & Submit'}
+                  </button>
+                  <button
+                    type="button"
+                    disabled={loading || countdown > 0}
+                    onClick={() => { resend(); setOtp('') }}
+                    className="w-full text-xs text-white/70 disabled:opacity-50"
+                    style={{ background: 'none', border: 'none', cursor: countdown > 0 ? 'default' : 'pointer', padding: '4px 0' }}
+                  >
+                    {countdown > 0 ? `Resend OTP in ${countdown}s` : 'Resend OTP'}
+                  </button>
+                </form>
+              ) : (
+                /* ── Main form step ── */
+                <form onSubmit={onFormSubmit} noValidate className="space-y-3">
+                  <div>
+                    <input name="name" type="text" required placeholder="Full name" className="admission-input" />
+                  </div>
+                  <div>
+                    <input name="program" type="text" placeholder="Type Course" className="admission-input" />
+                  </div>
+                  <div>
+                    <input name="email" type="email" required placeholder="Type Email" className="admission-input" />
+                  </div>
+                  {/* Country code + WhatsApp number */}
+                  <div style={{ display: 'flex', gap: 6 }}>
+                    <CountryCodeSelect value={dialCode} onChange={setDialCode} buttonStyle={{ minHeight: 44, borderRadius: 6 }} />
+                    <input name="phone" type="tel" required placeholder="WhatsApp Number" className="admission-input" maxLength={15} style={{ flex: 1, minWidth: 0 }} />
+                  </div>
+                  {error && <p className="text-xs text-yellow-300">{error}</p>}
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    className="w-full min-h-[44px] rounded-md bg-brand-red py-3 font-semibold text-white hover:bg-brand-red-dark disabled:opacity-60"
+                  >
+                    {loading ? 'Sending OTP…' : 'Send'}
+                  </button>
+                </form>
+              )}
             </div>
           </div>
         </div>

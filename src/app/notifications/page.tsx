@@ -1,20 +1,11 @@
 import type { Metadata } from 'next'
-import { PAGE_ENDPOINTS, cmsMetadata, safeGetCmsPageServer } from '@/features/pages/api'
-import { CmsListingPage } from '@/features/pages/components/CmsListingPage'
+import { BlogCategoryList } from '@/features/studentcorner/components/BlogCategoryList'
 
-const ENDPOINT = PAGE_ENDPOINTS.notifications
-const FALLBACK: Metadata = { title: 'Notifications - Edu Plan Consultants' }
+export const metadata: Metadata = {
+  title: 'Education Notifications: List of All Notifications 2026-27 - Edu Plan Consultants',
+  description: 'List of education board notifications in India including CBSE, ICSE, NIOS, JK Board, Kashmir University, JKBOSE and others.',
+}
 
-export const generateMetadata = (): Promise<Metadata> => cmsMetadata(ENDPOINT, FALLBACK)
-
-export default async function NotificationsPage() {
-  const page = await safeGetCmsPageServer(ENDPOINT)
-  return (
-    <>
-      {page?.schema && (
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(page.schema) }} />
-      )}
-      <CmsListingPage endpoint={ENDPOINT} title="Notifications" />
-    </>
-  )
+export default function NotificationsPage() {
+  return <BlogCategoryList category="notifications" title="Notifications" pageBg="/images/innerbanner5.jpg" />
 }

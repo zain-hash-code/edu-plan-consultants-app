@@ -1,20 +1,11 @@
 import type { Metadata } from 'next'
-import { PAGE_ENDPOINTS, cmsMetadata, safeGetCmsPageServer } from '@/features/pages/api'
-import { CmsListingPage } from '@/features/pages/components/CmsListingPage'
+import { BlogCategoryList } from '@/features/studentcorner/components/BlogCategoryList'
 
-const ENDPOINT = PAGE_ENDPOINTS.result
-const FALLBACK: Metadata = { title: 'Results - Edu Plan Consultants' }
+export const metadata: Metadata = {
+  title: 'Boards Results, University Results - Edu Plan Consultants',
+  description: 'Most trusted results portal for Board results, University results & Competitive exam results.',
+}
 
-export const generateMetadata = (): Promise<Metadata> => cmsMetadata(ENDPOINT, FALLBACK)
-
-export default async function ResultPage() {
-  const page = await safeGetCmsPageServer(ENDPOINT)
-  return (
-    <>
-      {page?.schema && (
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(page.schema) }} />
-      )}
-      <CmsListingPage endpoint={ENDPOINT} title="Results" />
-    </>
-  )
+export default function ResultPage() {
+  return <BlogCategoryList category="results" title="Results" pageBg="/images/innerbanner4.jpg" />
 }

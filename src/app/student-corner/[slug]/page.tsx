@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { STUDENT_CATEGORIES } from '@/features/studentcorner/data'
 import { cmsMetadata, safeGetCmsPageServer } from '@/features/pages/api'
 import { StudentCornerContent } from '@/features/studentcorner/components/StudentCornerContent'
+import { ScholarshipsList } from '@/features/studentcorner/components/ScholarshipsList'
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -23,6 +24,12 @@ export default async function StudentCornerCategoryPage({ params }: Props) {
   const cat = STUDENT_CATEGORIES[slug]
   if (!cat) return notFound()
 
+  // Scholarships: fully dynamic from /blogs/scholarships/list API
+  if (slug === 'scholarships') {
+    return <ScholarshipsList />
+  }
+
+  // All other categories: CMS-backed content
   const page = await safeGetCmsPageServer(cat.endpoint)
 
   return (

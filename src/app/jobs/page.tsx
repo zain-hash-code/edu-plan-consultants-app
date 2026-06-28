@@ -1,20 +1,11 @@
 import type { Metadata } from 'next'
-import { PAGE_ENDPOINTS, cmsMetadata, safeGetCmsPageServer } from '@/features/pages/api'
-import { CmsListingPage } from '@/features/pages/components/CmsListingPage'
+import { BlogCategoryList } from '@/features/studentcorner/components/BlogCategoryList'
 
-const ENDPOINT = PAGE_ENDPOINTS.jobs
-const FALLBACK: Metadata = { title: 'Jobs - Edu Plan Consultants' }
+export const metadata: Metadata = {
+  title: 'Jobs News: Employment News, Career Development Management - Edu Plan Consultants',
+  description: 'Get all the latest news on jobs, industry, career development, and advice on career management.',
+}
 
-export const generateMetadata = (): Promise<Metadata> => cmsMetadata(ENDPOINT, FALLBACK)
-
-export default async function JobsPage() {
-  const page = await safeGetCmsPageServer(ENDPOINT)
-  return (
-    <>
-      {page?.schema && (
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(page.schema) }} />
-      )}
-      <CmsListingPage endpoint={ENDPOINT} title="Jobs" />
-    </>
-  )
+export default function JobsPage() {
+  return <BlogCategoryList category="jobs" title="Jobs" pageBg="/images/innerbanner3.jpg" />
 }

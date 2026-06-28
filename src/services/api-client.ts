@@ -89,4 +89,14 @@ export async function apiGet<T>(path: string, params?: Record<string, unknown>):
   return res.data.data
 }
 
+/** Thin helper that unwraps the `data` envelope for POST requests. */
+export async function apiPost<T>(path: string, body: Record<string, unknown>): Promise<{ data: T; message: string }> {
+  const res = await apiClient.post<ApiEnvelope<T>>(path, body)
+  const ok = res.data?.success ?? res.data?.status
+  if (!ok) {
+    throw new Error(res.data?.message ?? 'Request failed')
+  }
+  return { data: res.data.data, message: res.data.message }
+}
+
 export { apiClient }

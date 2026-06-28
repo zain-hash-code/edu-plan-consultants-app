@@ -1,11 +1,10 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { toast } from 'sonner'
 import { useSettings } from '@/features/settings/hooks'
-import { submitEnquiry } from '@/features/home/services'
 import { NeetUgMenu } from './NeetUgMenu'
+import { MiniEnquiryForm } from '@/components/shared/MiniEnquiryForm'
 import { MobileNav } from './MobileNav'
 import { SearchModal } from '@/components/shared/SearchModal'
 import { useHomeMbbsIndia } from '@/features/mbbs-india/hooks'
@@ -96,29 +95,9 @@ export function Header() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  const miniFormRef = useRef<HTMLFormElement>(null)
-
   const openDialog = () => {
     const d = document.getElementById('admissionopen') as HTMLDialogElement | null
     d?.showModal()
-  }
-
-  const onMiniFormSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    const fd = new FormData(e.currentTarget)
-    const form = e.currentTarget
-    try {
-      await submitEnquiry({
-        name: String(fd.get('name') ?? ''),
-        phone: String(fd.get('tnumber') ?? ''),
-        email: String(fd.get('email') ?? ''),
-        course: String(fd.get('course') ?? ''),
-      })
-      form.reset()
-      toast.success('Enquiry submitted! We will contact you shortly.')
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : 'Something went wrong. Please try again.')
-    }
   }
 
   return (
@@ -354,12 +333,12 @@ export function Header() {
                       <a href="#" className="header__link speech-text">STUDENT CORNER </a>
                       <div className="hover-items">
                         <ul className="hover-items__list">
-                          <li className="subitem"><Link className="subitem-link speech-text" href="/student-corner/Scholarships" rel="canonical">SCHOLARSHIPS</Link></li>
-                          <li className="subitem"><Link className="subitem-link speech-text" href="/student-corner/Study-Material" rel="canonical">STUDY MATERIAL</Link></li>
-                          <li className="subitem"><Link className="subitem-link speech-text" href="/student-corner/Jobs" rel="canonical">JOBS</Link></li>
-                          <li className="subitem"><Link className="subitem-link speech-text" href="/student-corner/Result" rel="canonical">RESULTS</Link></li>
-                          <li className="subitem"><Link className="subitem-link speech-text" href="/student-corner/Notifications" rel="canonical">NOTIFICATIONS</Link></li>
-                          <li className="subitem"><Link className="subitem-link speech-text" href="/student-corner/Edu-News" rel="canonical">EDU NEWS</Link></li>
+                          <li className="subitem"><Link className="subitem-link speech-text" href="/scholarships" rel="canonical">SCHOLARSHIPS</Link></li>
+                          <li className="subitem"><Link className="subitem-link speech-text" href="/study-material" rel="canonical">STUDY MATERIAL</Link></li>
+                          <li className="subitem"><Link className="subitem-link speech-text" href="/jobs" rel="canonical">JOBS</Link></li>
+                          <li className="subitem"><Link className="subitem-link speech-text" href="/result" rel="canonical">RESULTS</Link></li>
+                          <li className="subitem"><Link className="subitem-link speech-text" href="/notifications" rel="canonical">NOTIFICATIONS</Link></li>
+                          <li className="subitem"><Link className="subitem-link speech-text" href="/edu-news" rel="canonical">EDU NEWS</Link></li>
                         </ul>
                       </div>
                     </li>
@@ -370,24 +349,7 @@ export function Header() {
               {/* Mini apply form */}
               <div className="apply_form_mini">
                 <div role="form" className="wpcf7" lang="ru-RU" dir="ltr">
-                  <form ref={miniFormRef} className="wpcf7-form init" onSubmit={onMiniFormSubmit}>
-                    <div className="apply_form_mini_label">
-                      <input type="hidden" name="type" value="top-header" readOnly />
-                      <input type="text" name="name" defaultValue="" size={40} maxLength={25} className="wpcf7-form-control wpcf7-text apply_form_mini_input_fname" placeholder="Full Name" />
-                    </div>
-                    <div className="apply_form_mini_label">
-                      <input type="text" name="course" defaultValue="" size={40} className="wpcf7-form-control wpcf7-text apply_form_mini_input_country" placeholder="Course" />
-                    </div>
-                    <div className="apply_form_mini_label">
-                      <input type="tel" name="tnumber" defaultValue="" className="wpcf7-form-control wpcf7-text wpcf7-tel apply_form_mini_input_tnumber" placeholder="Phone number" />
-                    </div>
-                    <div className="apply_form_mini_label">
-                      <input type="email" name="email" defaultValue="" size={40} className="wpcf7-form-control wpcf7-text wpcf7-email apply_form_mini_input_email" placeholder="Email Adress" />
-                    </div>
-                    <div>
-                      <input type="submit" value="Submit" className="wpcf7-form-control has-spinner wpcf7-submit btn btn--submit admission-form__btn apply_form_mini_btn" />
-                    </div>
-                  </form>
+                  <MiniEnquiryForm variant="header" />
                 </div>
               </div>
             </nav>

@@ -1,20 +1,11 @@
 import type { Metadata } from 'next'
-import { PAGE_ENDPOINTS, cmsMetadata, safeGetCmsPageServer } from '@/features/pages/api'
-import { CmsListingPage } from '@/features/pages/components/CmsListingPage'
+import { BlogCategoryList } from '@/features/studentcorner/components/BlogCategoryList'
 
-const ENDPOINT = PAGE_ENDPOINTS.eduNews
-const FALLBACK: Metadata = { title: 'Edu News - Edu Plan Consultants' }
+export const metadata: Metadata = {
+  title: 'Latest MBBS Admission News & Updates | EDU NEWS - Edu Plan Consultants',
+  description: 'Education News India: Check Latest news on Exam Result, Jobs Notification, Board result, GMAT, Entrance Exams and Admissions.',
+}
 
-export const generateMetadata = (): Promise<Metadata> => cmsMetadata(ENDPOINT, FALLBACK)
-
-export default async function EduNewsPage() {
-  const page = await safeGetCmsPageServer(ENDPOINT)
-  return (
-    <>
-      {page?.schema && (
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(page.schema) }} />
-      )}
-      <CmsListingPage endpoint={ENDPOINT} title="Edu News" />
-    </>
-  )
+export default function EduNewsPage() {
+  return <BlogCategoryList category="edu-news" title="Edu News" pageBg="/images/innerbanner10.jpg" />
 }
