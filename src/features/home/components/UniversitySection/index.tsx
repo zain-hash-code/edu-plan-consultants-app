@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { useHomeUniversities } from '../../hooks'
+import { slugify } from '@/lib/slugify'
 import type { HomeUniversity, HomeCountry } from '../../types'
 
 /* eslint-disable @next/next/no-img-element */
@@ -142,7 +143,7 @@ export function UniversitySection() {
                       {u.description}..
                     </div>
                     <a
-                      href={`/mbbs-in-${u.country.replace('MBBS In ', '').toLowerCase()}/${u.title.replace(/\s+/g, '-')}`}
+                      href={`/${slugify(u.country)}/${slugify(u.title)}`}
                       rel="canonical"
                       className="btn slider-item__btn"
                     >
