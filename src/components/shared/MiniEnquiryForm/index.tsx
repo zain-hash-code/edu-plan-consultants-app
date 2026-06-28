@@ -141,10 +141,10 @@ export function MiniEnquiryForm({ variant }: Props) {
       <span className="wpcf7-form-control-wrap" data-name="your-course">
         <input type="text" name="program" className="wpcf7-form-control wpcf7-text footer-form__input" placeholder="Type Course Name" />
       </span>
-      <span className="wpcf7-form-control-wrap" data-name="your-phone" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+      <div className="wpcf7-form-control-wrap" data-name="your-phone" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
         <CountryCodeSelect value={dialCode} onChange={setDialCode} buttonStyle={{ minHeight: 38 }} />
         <input type="tel" name="tnumber" required className="wpcf7-form-control wpcf7-text footer-form__input" placeholder="WhatsApp Number" style={{ width: '9rem', margin: 0 }} />
-      </span>
+      </div>
       <span className="wpcf7-form-control-wrap" data-name="your-mail">
         <input type="email" name="email" required className="wpcf7-form-control wpcf7-text wpcf7-email footer-form__input" placeholder="Type Email" />
       </span>

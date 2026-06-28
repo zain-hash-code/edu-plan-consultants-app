@@ -7,7 +7,12 @@ import {
   useNeetUgStates,
   useNeetUgStateContentPages,
 } from '@/features/neetug/hooks'
-import { statesForYear, categoriesForState } from '@/features/neetug/api'
+import {
+  statesForYear,
+  categoriesForState,
+  neetUgStateUrl,
+  neetUgContentUrl,
+} from '@/features/neetug/api'
 import type { NeetUgState, NeetUgCategoryPage } from '@/features/neetug/types'
 import { useHomeMbbsIndia } from '@/features/mbbs-india/hooks'
 import { STUDY_IN_INDIA } from '@/config/menus'
@@ -245,7 +250,8 @@ function NeetUgAccordion({ onClose }: { onClose: () => void }) {
                             <StateNode
                               key={s.slug}
                               state={s}
-                              categories={categoriesForState(categoryPages ?? [], g.year.id, s.slug)}
+                              basePath={g.year.slug}
+                              categories={categoriesForState(categoryPages ?? [], s.id)}
                               onClose={onClose}
                             />
                           ))}
@@ -265,15 +271,17 @@ function NeetUgAccordion({ onClose }: { onClose: () => void }) {
 
 function StateNode({
   state,
+  basePath,
   categories,
   onClose,
 }: {
   state: NeetUgState
+  basePath: string
   categories: NeetUgCategoryPage[]
   onClose: () => void
 }) {
   if (categories.length === 0) {
-    return <MItem label={state.title} href={state.frontend_url} onClose={onClose} />
+    return <MItem label={state.title} href={neetUgStateUrl(basePath, state.slug)} onClose={onClose} />
   }
   return (
     <li>
@@ -286,7 +294,12 @@ function StateNode({
         </summary>
         <ul className="mnav-sublist">
           {categories.map((c) => (
-            <MItem key={c.id} label={c.category_label} href={c.frontend_url} onClose={onClose} />
+            <MItem
+              key={c.id}
+              label={c.category_label}
+              href={neetUgContentUrl(basePath, state.slug, c.slug)}
+              onClose={onClose}
+            />
           ))}
         </ul>
       </details>

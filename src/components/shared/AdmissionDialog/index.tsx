@@ -152,7 +152,7 @@ export function AdmissionDialog() {
                   </p>
                 </div>
                 <div className="col-sm-12 col-md-6 col-lg-6">
-                  <p className="text-apply-name">
+                  <div className="text-apply-name" style={{ margin: '1em 0' }}>
                     WhatsApp No.<sup style={{ color: '#ff0000' }}>∗</sup><br />
                     <span className="wpcf7-form-control-wrap" style={{ display: 'flex', gap: 8, alignItems: 'flex-start' }}>
                       <CountryCodeSelect
@@ -171,7 +171,7 @@ export function AdmissionDialog() {
                       />
                       <input type="tel" name="contactno" required defaultValue="" className="wpcf7-form-control wpcf7-text admission-form__input" placeholder="WhatsApp No." maxLength={15} style={{ flex: 1, minWidth: 0 }} />
                     </span>
-                  </p>
+                  </div>
                 </div>
                 <div className="col-sm-12 col-md-6 col-lg-6">
                   <p className="text-apply-name">

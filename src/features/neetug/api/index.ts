@@ -1,17 +1,19 @@
 /**
  * NEET UG menu data layer.
  *
- * GET /neet-ug-pages — pages grouped by year. Standard envelope:
- *   { success, status, message, data: { items: [...] } }
+ * Endpoints return a bare array in `data` (apiGet unwraps the `data` envelope):
+ *   GET /neet-ug-pages               → [{ id, year_id, page_key, page_title, slug, ... }]
+ *   GET /neet-ug-states              → [{ id, year_id, state_name, slug, is_special_region, ... }]
+ *   GET /neet-ug-state-content-pages → [{ id, year_id, state_id, category_type, slug, ... }]
  *
- * Drives the first level of the NEET UG navbar dropdown (Year → year pages).
- * The API's `frontend_url` is a full URL hardcoded to its own production
- * domain — stripped down to just the path here so menu links stay relative
- * and work on whatever domain is actually serving the app.
+ * None of these carry URLs, so links are built from slugs:
+ *   page    → /{page.slug}
+ *   state   → /{yearBaseSlug}/{state.slug}
+ *   content → /{yearBaseSlug}/{state.slug}/{content.slug}
+ * where `yearBaseSlug` is the year's `about` page slug (e.g. "neet-ug-2026").
  */
 
-import { apiGet, type ApiListData } from '@/services/api-client'
-import { pathFromUrl } from '@/lib/pathFromUrl'
+import { apiGet } from '@/services/api-client'
 import type {
   NeetUgCategoryPage,
   NeetUgPage,
@@ -19,70 +21,115 @@ import type {
   NeetUgYearGroup,
 } from '../types'
 
-/** Raw page row — only the keys the menu reads are typed. */
-interface RawNeetUgPage {
-  id: number
-  year_id: number
-  title: string
-  slug: string
-  frontend_url: string
-  year: { id: number; year: string; slug: string; frontend_url: string }
+// ── URL builders (single source of truth, shared with the detail resolver) ────
+
+export const neetUgStateUrl = (yearBaseSlug: string, stateSlug: string) =>
+  `/${yearBaseSlug}/${stateSlug}`
+
+export const neetUgContentUrl = (
+  yearBaseSlug: string,
+  stateSlug: string,
+  contentSlug: string,
+) => `/${yearBaseSlug}/${stateSlug}/${contentSlug}`
+
+// ── Category labels ───────────────────────────────────────────────────────────
+
+const CATEGORY_LABELS: Record<string, string> = {
+  govt_college: 'Govt College',
+  private_college: 'Private College',
+  deemed_college: 'Deemed College',
+  counselling_admission: 'Counselling & Admission',
+  seat_matrix: 'Seat Matrix',
+  fees_structure: 'Fees Structure',
+  cut_off: 'Cut Off',
+  hospital_details: 'Hospital Details',
 }
 
-/** GET /neet-ug-pages — apiGet unwraps the `data` envelope; returns `items`. */
-export async function getNeetUgPages(): Promise<NeetUgPage[]> {
-  const data = await apiGet<ApiListData<RawNeetUgPage>>('/neet-ug-pages')
-  return data.items.map((p) => ({
-    id: p.id,
-    year_id: p.year_id,
-    title: p.title,
-    slug: p.slug,
-    frontend_url: pathFromUrl(p.frontend_url) ?? p.frontend_url,
-    year: { ...p.year, frontend_url: pathFromUrl(p.year.frontend_url) ?? p.year.frontend_url },
-  }))
-}
-
-/** Group pages by their year, newest year first; pages within a year sorted by
- *  id ascending (the year landing page first, then its sub-pages). */
-export function groupPagesByYear(pages: NeetUgPage[]): NeetUgYearGroup[] {
-  const byYearId = new Map<number, NeetUgYearGroup>()
-  for (const page of pages) {
-    if (!page.year) continue
-    let group = byYearId.get(page.year.id)
-    if (!group) {
-      group = { year: page.year, pages: [] }
-      byYearId.set(page.year.id, group)
-    }
-    group.pages.push(page)
-  }
-  for (const group of byYearId.values()) {
-    group.pages.sort((a, b) => a.id - b.id)
-  }
-  return [...byYearId.values()].sort(
-    (a, b) => Number(b.year.year) - Number(a.year.year),
+export function categoryLabel(type: string): string {
+  return (
+    CATEGORY_LABELS[type] ??
+    type.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
   )
 }
 
-// ── States / regions (second dropdown level) ─────────────────────────────────
-
-/** Raw state row — only the keys the menu reads are typed. */
-interface RawNeetUgState {
-  year_id: number
-  title: string
-  slug: string
-  frontend_url: string
-  is_special_region: boolean
+/** Pull a 4-digit year out of a title/slug ("NEET UG 2026" → "2026"). */
+function extractYear(s: string): string {
+  return s.match(/(\d{4})/)?.[1] ?? ''
 }
 
-/** GET /neet-ug-states — apiGet unwraps the `data` envelope; returns `items`. */
+// ── Pages (top dropdown level) ────────────────────────────────────────────────
+
+interface RawNeetUgPage {
+  id: number
+  year_id: number
+  page_key: string
+  page_title: string
+  slug: string
+}
+
+/** GET /neet-ug-pages — apiGet unwraps `data` (a bare array). */
+export async function getNeetUgPages(): Promise<NeetUgPage[]> {
+  const data = await apiGet<RawNeetUgPage[]>('/neet-ug-pages')
+  return (data ?? []).map((p) => ({
+    id: p.id,
+    year_id: p.year_id,
+    page_key: p.page_key,
+    title: p.page_title,
+    slug: p.slug,
+    frontend_url: `/${p.slug}`,
+  }))
+}
+
+/**
+ * Group pages by year (newest first). The year's `about` page supplies the year
+ * label and base slug; pages within a year are sorted by id (landing page first).
+ */
+export function groupPagesByYear(pages: NeetUgPage[]): NeetUgYearGroup[] {
+  const byYearId = new Map<number, NeetUgPage[]>()
+  for (const page of pages) {
+    const arr = byYearId.get(page.year_id) ?? []
+    arr.push(page)
+    byYearId.set(page.year_id, arr)
+  }
+
+  const groups: NeetUgYearGroup[] = []
+  for (const [yearId, yearPages] of byYearId) {
+    yearPages.sort((a, b) => a.id - b.id)
+    const about = yearPages.find((p) => p.page_key === 'about') ?? yearPages[0]
+    const yearStr = extractYear(about.title) || extractYear(about.slug) || String(yearId)
+    groups.push({
+      year: {
+        id: yearId,
+        year: yearStr,
+        slug: about.slug,
+        frontend_url: `/${about.slug}`,
+      },
+      pages: yearPages,
+    })
+  }
+
+  return groups.sort((a, b) => Number(b.year.year) - Number(a.year.year))
+}
+
+// ── States / regions (second dropdown level) ──────────────────────────────────
+
+interface RawNeetUgState {
+  id: number
+  year_id: number
+  state_name: string
+  slug: string
+  is_special_region: number | boolean
+}
+
+/** GET /neet-ug-states — apiGet unwraps `data` (a bare array). */
 export async function getNeetUgStates(): Promise<NeetUgState[]> {
-  const data = await apiGet<ApiListData<RawNeetUgState>>('/neet-ug-states')
-  return data.items.map((s) => ({
+  const data = await apiGet<RawNeetUgState[]>('/neet-ug-states')
+  return (data ?? []).map((s) => ({
+    id: s.id,
     year_id: s.year_id,
-    title: s.title,
+    title: s.state_name,
     slug: s.slug,
-    frontend_url: pathFromUrl(s.frontend_url) ?? s.frontend_url,
-    is_special_region: s.is_special_region,
+    is_special_region: s.is_special_region === 1 || s.is_special_region === true,
   }))
 }
 
@@ -103,45 +150,32 @@ export function statesForYear(
 
 // ── Category content pages (deepest dropdown level) ──────────────────────────
 
-/** Raw category page row — only the keys the menu reads are typed. */
 interface RawNeetUgCategoryPage {
   id: number
   year_id: number
   state_id: number
-  title: string
-  slug: string
   category_type: string
-  category_label: string
-  frontend_url: string
-  state: { id: number; slug: string }
+  slug: string
 }
 
-/** GET /neet-ug-state-content-pages — apiGet unwraps `data`; returns `items`. */
+/** GET /neet-ug-state-content-pages — apiGet unwraps `data` (a bare array). */
 export async function getNeetUgStateContentPages(): Promise<NeetUgCategoryPage[]> {
-  const data = await apiGet<ApiListData<RawNeetUgCategoryPage>>(
-    '/neet-ug-state-content-pages',
-  )
-  return data.items.map((c) => ({
+  const data = await apiGet<RawNeetUgCategoryPage[]>('/neet-ug-state-content-pages')
+  return (data ?? []).map((c) => ({
     id: c.id,
     year_id: c.year_id,
     state_id: c.state_id,
-    title: c.title,
+    title: categoryLabel(c.category_type),
     slug: c.slug,
     category_type: c.category_type,
-    category_label: c.category_label,
-    frontend_url: pathFromUrl(c.frontend_url) ?? c.frontend_url,
-    state_slug: c.state?.slug ?? '',
+    category_label: categoryLabel(c.category_type),
   }))
 }
 
-/**
- * Category pages for one state within a year — the deepest dropdown level.
- * Joined by state slug + year (states carry no top-level id). Order preserved.
- */
+/** Category pages for one state — joined by state id. Order preserved. */
 export function categoriesForState(
   pages: NeetUgCategoryPage[],
-  yearId: number,
-  stateSlug: string,
+  stateId: number,
 ): NeetUgCategoryPage[] {
-  return pages.filter((p) => p.year_id === yearId && p.state_slug === stateSlug)
+  return pages.filter((p) => p.state_id === stateId)
 }

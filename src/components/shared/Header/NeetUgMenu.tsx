@@ -5,7 +5,12 @@ import {
   useNeetUgStates,
   useNeetUgStateContentPages,
 } from '@/features/neetug/hooks'
-import { statesForYear, categoriesForState } from '@/features/neetug/api'
+import {
+  statesForYear,
+  categoriesForState,
+  neetUgStateUrl,
+  neetUgContentUrl,
+} from '@/features/neetug/api'
 import type { NeetUgState, NeetUgCategoryPage } from '@/features/neetug/types'
 
 /** Label for the entry that opens the states/regions tree under a year. */
@@ -75,10 +80,10 @@ export function NeetUgMenu() {
                               <StateItem
                                 key={state.slug}
                                 state={state}
+                                basePath={group.year.slug}
                                 categories={categoriesForState(
                                   categoryPages ?? [],
-                                  group.year.id,
-                                  state.slug,
+                                  state.id,
                                 )}
                               />
                             ))}
@@ -100,15 +105,18 @@ export function NeetUgMenu() {
 /** A state row; if it has category pages they render inline beneath it. */
 function StateItem({
   state,
+  basePath,
   categories,
 }: {
   state: NeetUgState
+  basePath: string
   categories: NeetUgCategoryPage[]
 }) {
+  const stateHref = neetUgStateUrl(basePath, state.slug)
   if (categories.length === 0) {
     return (
       <li className="subitem">
-        <a href={state.frontend_url} rel="canonical" className="subitem-link speech-text">
+        <a href={stateHref} rel="canonical" className="subitem-link speech-text">
           {state.title}
         </a>
       </li>
@@ -116,13 +124,17 @@ function StateItem({
   }
   return (
     <li className="subitem" style={{ flexDirection: 'column', alignItems: 'flex-start' }}>
-      <a href={state.frontend_url} rel="canonical" className="subitem-link speech-text">
+      <a href={stateHref} rel="canonical" className="subitem-link speech-text">
         {state.title}
       </a>
       <ul className="neet-ug-cats">
         {categories.map((c) => (
           <li key={c.id} style={{ padding: '2px 0' }}>
-            <a href={c.frontend_url} rel="canonical" className="subitem-link speech-text">
+            <a
+              href={neetUgContentUrl(basePath, state.slug, c.slug)}
+              rel="canonical"
+              className="subitem-link speech-text"
+            >
               {c.category_label}
             </a>
           </li>

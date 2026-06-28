@@ -5,7 +5,12 @@ import {
   useNeetUgStates,
   useNeetUgStateContentPages,
 } from '@/features/neetug/hooks'
-import { statesForYear, categoriesForState } from '@/features/neetug/api'
+import {
+  statesForYear,
+  categoriesForState,
+  neetUgStateUrl,
+  neetUgContentUrl,
+} from '@/features/neetug/api'
 import type { NeetUgState, NeetUgCategoryPage } from '@/features/neetug/types'
 
 /** Label for the entry that opens the states/regions tree under a year. */
@@ -45,7 +50,8 @@ export function NeetUgMobileMenu({ onClose }: { onClose: () => void }) {
                     <StateNode
                       key={s.slug}
                       state={s}
-                      categories={categoriesForState(categoryPages ?? [], g.year.id, s.slug)}
+                      basePath={g.year.slug}
+                      categories={categoriesForState(categoryPages ?? [], s.id)}
                       onClose={onClose}
                     />
                   ))}
@@ -61,20 +67,27 @@ export function NeetUgMobileMenu({ onClose }: { onClose: () => void }) {
 
 function StateNode({
   state,
+  basePath,
   categories,
   onClose,
 }: {
   state: NeetUgState
+  basePath: string
   categories: NeetUgCategoryPage[]
   onClose: () => void
 }) {
   if (categories.length === 0) {
-    return <Item label={state.title} href={state.frontend_url} onClose={onClose} />
+    return <Item label={state.title} href={neetUgStateUrl(basePath, state.slug)} onClose={onClose} />
   }
   return (
     <Group label={state.title}>
       {categories.map((c) => (
-        <Item key={c.id} label={c.category_label} href={c.frontend_url} onClose={onClose} />
+        <Item
+          key={c.id}
+          label={c.category_label}
+          href={neetUgContentUrl(basePath, state.slug, c.slug)}
+          onClose={onClose}
+        />
       ))}
     </Group>
   )
