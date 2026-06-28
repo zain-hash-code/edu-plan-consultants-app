@@ -1,6 +1,7 @@
 import { apiGet } from '@/services/api-client'
 import { fixApiImageUrl } from '@/lib/fixApiImageUrl'
 import { slugify } from '@/lib/slugify'
+import { getCmsCss } from '@/lib/cms-css'
 import type {
   AbroadCountry,
   CountryDetail,
@@ -213,12 +214,10 @@ export async function getUniversityPageData(
 
 /** GET /cms-css/university — raw scoped CSS (text/css) for the detail page. */
 export async function getUniversityCss(): Promise<string> {
-  const base = process.env.NEXT_PUBLIC_API_URL ?? 'https://api.epcsecure.in/api/v1'
-  try {
-    const res = await fetch(`${base}/cms-css/university`, { next: { revalidate: 3600 } })
-    if (!res.ok) return ''
-    return await res.text()
-  } catch {
-    return ''
-  }
+  return getCmsCss('university')
+}
+
+/** GET /cms-css/country — raw scoped CSS (text/css) for the country page. */
+export async function getCountryCss(): Promise<string> {
+  return getCmsCss('country')
 }

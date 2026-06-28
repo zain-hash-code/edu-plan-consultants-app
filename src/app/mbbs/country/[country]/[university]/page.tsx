@@ -2,6 +2,7 @@ import { cache } from 'react'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { InnerPageShell } from '@/components/shared/InnerPageShell'
+import { CmsStyle } from '@/components/shared/CmsStyle'
 import { getUniversityPageData, getUniversityCss } from '@/features/mbbs/api'
 import { replaceDateTokens } from '@/lib/replaceDateTokens'
 
@@ -51,7 +52,7 @@ export default async function UniversityDetailPage({ params }: Props) {
 
   return (
     <>
-      {css && <style dangerouslySetInnerHTML={{ __html: css }} />}
+      <CmsStyle css={css} />
       {data.schema && (
         <script
           type="application/ld+json"

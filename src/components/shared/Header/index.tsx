@@ -256,9 +256,12 @@ export function Header() {
                     </li>
 
                     <li className="header__item">
-                      <a href="#" className="header__link speech-text">COURSES</a>
+                      <Link href="/courses" className="header__link speech-text">COURSES</Link>
                       <div className="hover-items">
                         <ul className="hover-items__list">
+                          <li className="subitem">
+                            <Link className="subitem-link speech-text" href="/courses" rel="canonical">All Courses</Link>
+                          </li>
                           {STREAMS.map((s) => (
                             <li key={s.id} className="subitem">
                               <a className="subitem-link speech-text" href={`/stream/${s.name}`} rel="canonical">{s.name}</a>

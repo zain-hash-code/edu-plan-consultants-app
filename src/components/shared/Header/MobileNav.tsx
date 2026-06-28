@@ -104,6 +104,7 @@ export function MobileNav({
             </MGroup>
 
             <MGroup label="COURSES">
+              <MItem label="All Courses" href="/courses" onClose={onClose} />
               {streams.map((s) => (
                 <MItem key={s.id} label={s.name} href={`/stream/${s.name}`} onClose={onClose} />
               ))}
